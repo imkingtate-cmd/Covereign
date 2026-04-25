@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SOVEREIGN</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--v:#04020a;--s:#0d0818;--s2:#130d22;--b:#2a1850;--b2:#3d2470;--p:#7b2fff;--p2:#9d5fff;--g:#d4a843;--g2:#f5c842;--r:#ff3344;--w:#f0ecff;--w2:#c8bef0;--d:#6a5a90;--gh:#3d2860;--gr:#2dcc77;--c:#3ab0ff}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--v);color:var(--w);font-family:'Rajdhani',sans-serif;height:100%;overflow:hidden}
+.bg1{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(123,47,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(123,47,255,.02) 1px,transparent 1px);background-size:50px 50px}
+.scan{position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(123,47,255,.006) 3px,rgba(123,47,255,.006) 4px)}
+.bg2{position:fixed;width:400px;height:400px;border-radius:50%;filter:blur(80px);background:rgba(123,47,255,.1);top:-100px;left:-100px;animation:orb 12s ease-in-out infinite;pointer-events:none;z-index:0}
+.bg3{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(100px);background:rgba(204,26,42,.05);bottom:-80px;right:-80px;animation:orb 9s ease-in-out infinite;animation-delay:-5s;pointer-events:none;z-index:0}
+@keyframes orb{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+#ptc{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pt{position:absolute;border-radius:50%;animation:ptr linear infinite;opacity:0}
+@keyframes ptr{0%{transform:translateY(105vh);opacity:0}5%{opacity:1}90%{opacity:.3}100%{transform:translateY(-60px);opacity:0}}
+#sf{position:fixed;inset:0;z-index:6000;pointer-events:none;opacity:0}
+#sf.pop{animation:sfp .3s ease}
+@keyframes sfp{0%{opacity:.12}100%{opacity:0}}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-6px);background:var(--s2);border:1px solid var(--p);border-radius:2px;padding:7px 18px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--p2);z-index:5000;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.xpp{position:fixed;z-index:7000;pointer-events:none;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--g2);text-shadow:0 0 12px var(--g);animation:xpf 1.2s ease forwards}
+@keyframes xpf{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.3)}}
+
+/* OPENER */
+#sum{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+#sum.out{animation:sout .6s ease forwards}
+@keyframes sout{to{opacity:0;transform:scale(.97);pointer-events:none}}
+#sum.gone{display:none!important}
+.sv{position:absolute;inset:0;animation:svb 3s ease-in-out infinite}
+@keyframes svb{0%,100%{background:radial-gradient(ellipse at 50% 50%,rgba(123,47,255,.04) 0%,transparent 60%)}50%{background:radial-gradient(ellipse at 50% 50%,rgba(123,47,255,.14) 0%,transparent 60%)}}
+.sg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(123,47,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(123,47,255,.06) 1px,transparent 1px);background-size:40px 40px;opacity:0;animation:sga .8s ease .3s forwards}
+@keyframes sga{to{opacity:1}}
+.sc{position:absolute;width:40px;height:40px}
+.sc::before,.sc::after{content:’’;position:absolute;background:var(–p2)}
+.sc::before{width:2px;height:100%}.sc::after{width:100%;height:2px}
+.stl{top:24px;left:24px;opacity:0;animation:sci .3s ease .5s forwards}
+.str{top:24px;right:24px;opacity:0;animation:sci .3s ease .6s forwards}
+.sbl{bottom:24px;left:24px;opacity:0;animation:sci .3s ease .7s forwards}
+.sbr{bottom:24px;right:24px;opacity:0;animation:sci .3s ease .8s forwards}
+@keyframes sci{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.str::before{left:auto;right:0}.sbr::before{left:auto;right:0}.sbl::after,.sbr::after{top:auto;bottom:0}
+.sbox{position:relative;border:1px solid var(–b2);background:rgba(4,2,10,.88);padding:24px 26px;max-width:320px;width:88%;opacity:0;animation:sbm .5s ease .9s forwards}
+.sbox::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–p),var(–g),var(–p),transparent)}
+@keyframes sbm{0%{opacity:0;transform:scaleY(.1);filter:blur(4px)}60%{opacity:1;transform:scaleY(1.02)}100%{opacity:1;transform:scaleY(1);filter:blur(0)}}
+.snl{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:4px;color:var(–p2);margin-bottom:16px;display:flex;align-items:center;gap:8px;opacity:0;animation:fu .3s ease 1.2s forwards}
+.snd{width:6px;height:6px;border-radius:50%;background:var(–p);box-shadow:0 0 8px var(–p);animation:sdb 1s ease-in-out infinite}
+@keyframes sdb{0%,100%{opacity:1}50%{opacity:.2}}
+.stw{margin-bottom:14px;opacity:0;animation:fu .3s ease 1.4s forwards}
+.stitle{font-family:‘Cinzel’,serif;font-size:40px;font-weight:900;letter-spacing:6px;color:var(–w);text-shadow:0 0 20px var(–p),0 0 40px rgba(123,47,255,.4)}
+.scur{display:inline-block;width:3px;height:34px;background:var(–p2);margin-left:3px;vertical-align:middle;animation:scb .7s step-end infinite}
+@keyframes scb{0%,100%{opacity:1}50%{opacity:0}}
+.scls{font-family:‘Share Tech Mono’,monospace;font-size:9px;letter-spacing:3px;color:var(–g);margin-bottom:6px;opacity:0;animation:fu .3s ease 2.4s forwards}
+.sdiv{height:1px;background:linear-gradient(90deg,transparent,var(–b2),transparent);margin:12px 0;opacity:0;animation:fu .3s ease 2.6s forwards}
+.sls{opacity:0;animation:fu .3s ease 2.8s forwards}
+.sl{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–d);margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.si{color:var(–p2);flex-shrink:0}.sl.ok .si{color:var(–gr)}.sl.ok{color:var(–w2)}
+.scon{margin-top:16px;padding:10px;background:rgba(123,47,255,.1);border:1px solid var(–p);font-family:‘Share Tech Mono’,monospace;font-size:9px;letter-spacing:3px;color:var(–p2);text-align:center;opacity:0;animation:sca .4s ease 3.4s forwards}
+@keyframes sca{0%{opacity:0;background:rgba(123,47,255,.35)}30%{opacity:1}100%{opacity:1;background:rgba(123,47,255,.1)}}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* LEVEL UP */
+#lvm{position:fixed;inset:0;z-index:8888;background:rgba(4,2,10,.93);display:none;align-items:center;justify-content:center;backdrop-filter:blur(20px)}
+#lvm.show{display:flex;animation:mi .3s ease}
+@keyframes mi{from{opacity:0}to{opacity:1}}
+.lvc{text-align:center;padding:40px 24px;animation:lb .5s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes lb{from{transform:scale(.5) rotate(-5deg);opacity:0}to{transform:scale(1);opacity:1}}
+.lvr{position:relative;width:160px;height:160px;margin:0 auto 20px}
+.lvring{position:absolute;top:50%;left:50%;border-radius:50%;border:2px solid var(–p);animation:lre 1s ease-out infinite}
+.lvring:nth-child(1){width:60px;height:60px;border-color:var(–g)}
+.lvring:nth-child(2){width:100px;height:100px;animation-delay:.2s}
+.lvring:nth-child(3){width:140px;height:140px;animation-delay:.4s;border-color:var(–r)}
+@keyframes lre{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+.lvc0{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:radial-gradient(var(–p2),var(–p));box-shadow:0 0 40px var(–p),0 0 80px rgba(123,47,255,.5),0 0 120px rgba(123,47,255,.2)}
+.lvll{font-family:‘Share Tech Mono’,monospace;font-size:9px;letter-spacing:4px;color:var(–p2);animation:bl 1s infinite;margin-bottom:6px}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+.lvn{font-family:‘Cinzel’,serif;font-size:80px;font-weight:900;color:var(–w);line-height:1;text-shadow:0 0 40px var(–p);margin-bottom:6px}
+.lvrank{font-family:‘Share Tech Mono’,monospace;font-size:11px;letter-spacing:3px;color:var(–g2);margin-bottom:8px}
+.lvmsg{font-size:13px;color:var(–w2);line-height:1.7;max-width:240px;margin:0 auto 16px}
+.lvbtn{padding:12px 32px;background:rgba(123,47,255,.2);border:1px solid var(–p);border-radius:2px;color:var(–p2);font-family:‘Share Tech Mono’,monospace;font-size:10px;letter-spacing:3px;cursor:pointer}
+
+/* ACH MODAL */
+#achm{position:fixed;inset:0;z-index:8777;background:rgba(4,2,10,.9);display:none;align-items:center;justify-content:center;backdrop-filter:blur(15px)}
+#achm.show{display:flex;animation:mi .3s ease}
+.amc{text-align:center;padding:32px 24px;max-width:300px;animation:lb .4s ease}
+.ami{font-size:64px;margin-bottom:12px}
+.aml{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:4px;color:var(–g2);margin-bottom:8px}
+.amt{font-family:‘Cinzel’,serif;font-size:22px;font-weight:900;color:var(–w);margin-bottom:6px}
+.amd{font-size:13px;color:var(–d);line-height:1.6;margin-bottom:16px}
+.amb{padding:10px 28px;background:rgba(212,168,67,.15);border:1px solid var(–g);border-radius:2px;color:var(–g2);font-family:‘Share Tech Mono’,monospace;font-size:10px;letter-spacing:2px;cursor:pointer}
+
+/* APP */
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(–v);z-index:1;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.hdr{flex-shrink:0;padding:8px 14px 6px;background:rgba(8,4,18,.98);border-bottom:1px solid var(–b2);position:relative;box-shadow:0 2px 20px rgba(123,47,255,.1)}
+.hdr::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–p),var(–g),var(–p),transparent);opacity:.5}
+.hdr-r{display:flex;justify-content:space-between;align-items:center}
+.hdr-t{font-family:‘Cinzel’,serif;font-size:16px;font-weight:700;color:var(–w);letter-spacing:3px;text-shadow:0 0 15px rgba(123,47,255,.5)}
+.hdr-s{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–d);letter-spacing:2px}
+.rb{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:2px;padding:3px 10px;border-radius:2px}
+.rbe{background:rgba(100,100,100,.15);color:#888;border:1px solid #555}
+.rbd{background:rgba(26,153,85,.15);color:var(–gr);border:1px solid #1a9955}
+.rbc{background:rgba(26,136,204,.15);color:var(–c);border:1px solid #1a88cc}
+.rbb{background:rgba(123,47,255,.15);color:var(–p2);border:1px solid var(–p)}
+.rba{background:rgba(157,95,255,.2);color:#c49fff;border:1px solid var(–p2);box-shadow:0 0 12px rgba(123,47,255,.5),0 0 24px rgba(123,47,255,.2)}
+.rbs{background:rgba(212,168,67,.15);color:var(–g2);border:1px solid var(–g);box-shadow:0 0 10px rgba(212,168,67,.3)}
+.rbnl{background:rgba(204,26,42,.15);color:#ff6677;border:1px solid var(–r);box-shadow:0 0 12px rgba(204,26,42,.4)}
+.rbsm{background:linear-gradient(135deg,rgba(123,47,255,.25),rgba(204,26,42,.2));color:var(–w);border:1px solid var(–p2);box-shadow:0 0 20px rgba(123,47,255,.5)}
+
+/* HUNTER CARD */
+.hc{flex-shrink:0;margin:6px 12px 0;background:linear-gradient(135deg,var(–s),rgba(123,47,255,.08));border:1px solid var(–b2);border-radius:3px;padding:9px;position:relative;overflow:hidden;box-shadow:0 0 20px rgba(123,47,255,.08),inset 0 0 30px rgba(123,47,255,.03)}
+.hc::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–p),var(–g),var(–p),transparent)}
+.hct{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px}
+.hcn{font-family:‘Cinzel’,serif;font-size:14px;font-weight:700;color:var(–w);letter-spacing:2px}
+.hcc{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–d);margin-top:2px}
+.hcl{font-family:‘Cinzel’,serif;font-size:30px;font-weight:900;color:var(–w);line-height:1;text-align:right;text-shadow:0 0 20px var(–p)}
+.hcll{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–d);text-align:right}
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px}
+.sc4{background:rgba(4,2,10,.6);border:1px solid var(–b);border-radius:2px;padding:4px 3px;text-align:center}
+.scv{font-family:‘Cinzel’,serif;font-size:13px;font-weight:700;color:var(–p2);display:block;line-height:1}
+.scl{font-family:‘Share Tech Mono’,monospace;font-size:6px;color:var(–d);margin-top:1px;display:block}
+.xr{display:flex;justify-content:space-between;margin-bottom:3px}
+.xl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–d)}
+.xn{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–w2)}
+.xt{height:5px;background:rgba(4,2,10,.8);border-radius:3px;border:1px solid var(–b);overflow:hidden;margin-bottom:6px;position:relative}
+.xf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(–p),var(–p2),var(–g));transition:width .6s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 12px var(–p),0 0 20px rgba(123,47,255,.4)}
+.xsh{position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:xsh 3s ease infinite}
+@keyframes xsh{0%{left:-100%}100%{left:200%}}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:3px 8px;border-radius:1px;font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:1px;border:1px solid}
+.cs{color:var(–g2);border-color:rgba(212,168,67,.3);background:rgba(212,168,67,.08)}
+.cx{color:var(–p2);border-color:rgba(123,47,255,.3);background:rgba(123,47,255,.08)}
+.cd{color:var(–gr);border-color:rgba(26,153,85,.3);background:rgba(26,153,85,.08)}
+.cm0{color:#ff6677;border-color:rgba(204,26,42,.3);background:rgba(204,26,42,.08)}
+.cm1{color:var(–g2);border-color:rgba(212,168,67,.3);background:rgba(212,168,67,.08)}
+.cm2{color:var(–gr);border-color:rgba(26,153,85,.3);background:rgba(26,153,85,.08)}
+
+/* SCORES */
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 12px 0}
+.scc{background:var(–s);border:1px solid var(–b);border-radius:2px;padding:5px 4px;text-align:center;position:relative;overflow:hidden}
+.scc::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:1px}
+.sch::after{background:linear-gradient(90deg,transparent,var(–p),transparent)}
+.scb2::after{background:linear-gradient(90deg,transparent,var(–r),transparent)}
+.scm::after{background:linear-gradient(90deg,transparent,var(–g),transparent)}
+.svc{font-family:‘Cinzel’,serif;font-size:15px;font-weight:700;line-height:1}
+.sch .svc{color:var(–p2)}.scb2 .svc{color:var(–r)}.scm .svc{color:var(–g2)}
+.slc{font-family:‘Share Tech Mono’,monospace;font-size:6px;color:var(–d);margin-top:2px}
+
+/* TABS */
+.tbar{flex-shrink:0;display:flex;overflow-x:auto;background:var(–v);border-bottom:1px solid var(–b2);margin-top:6px;scrollbar-width:none}
+.tbar::-webkit-scrollbar{display:none}
+.tb{flex-shrink:0;padding:8px 11px;font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:2px;color:var(–gh);background:transparent;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.tb.on{color:var(–p2);border-bottom-color:var(–p)}
+.scrl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scrl::-webkit-scrollbar{display:none}
+.sec{display:none;padding:10px 12px 24px}
+.sec.on{display:block;animation:si .2s ease}
+@keyframes si{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* SHARED COMPONENTS */
+.sh{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:3px;color:var(–d);margin:12px 0 7px;display:flex;align-items:center;gap:8px}
+.sh::after{content:’’;flex:1;height:1px;background:linear-gradient(90deg,var(–b2),transparent)}
+.sh::before{content:‘◆’;font-size:6px;color:var(–p)}
+.card{background:var(–s);border:1px solid var(–b2);border-radius:3px;padding:12px;margin-bottom:8px;position:relative;overflow:hidden;box-shadow:0 1px 12px rgba(123,47,255,.05)}
+.card::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–p),var(–g3),var(–p),transparent);opacity:.5}
+.cg::before{background:linear-gradient(90deg,transparent,var(–gr),transparent);opacity:.4}
+.cgold::before{background:linear-gradient(90deg,transparent,var(–g),transparent);opacity:.6}
+.cr2::before{background:linear-gradient(90deg,transparent,var(–r),transparent);opacity:.5}
+.inp{width:100%;background:rgba(4,2,10,.9);border:1px solid var(–b2);border-radius:2px;color:#f0ecff;font-family:‘Rajdhani’,sans-serif;font-size:13px;padding:9px 12px;outline:none;transition:border-color .2s;margin-bottom:7px;-webkit-appearance:none;-webkit-text-fill-color:#f0ecff}
+.inp:focus{border-color:var(–p);box-shadow:0 0 8px rgba(123,47,255,.2)}
+.inp::placeholder{color:#3d2860;-webkit-text-fill-color:#3d2860}
+.inp:not(:placeholder-shown){-webkit-text-fill-color:#f0ecff}
+.ta{width:100%;background:rgba(4,2,10,.5);border:none;color:#f0ecff;font-family:‘Rajdhani’,sans-serif;font-size:13px;padding:10px 12px;min-height:70px;outline:none;line-height:1.7;resize:none;-webkit-text-fill-color:#f0ecff}
+.ta::placeholder{color:#3d2860;-webkit-text-fill-color:#3d2860}
+select.inp{cursor:pointer;color:#f0ecff;-webkit-text-fill-color:#f0ecff}
+select.inp option{background:#0d0818;color:#f0ecff}
+.btn{width:100%;padding:10px;background:rgba(123,47,255,.12);border:1px solid var(–p);border-radius:2px;color:var(–p2);font-family:‘Share Tech Mono’,monospace;font-size:9px;letter-spacing:2px;cursor:pointer;margin-bottom:6px;transition:all .2s}
+.btn:active{background:rgba(123,47,255,.25);transform:scale(.98)}
+.btng{background:rgba(26,153,85,.1);border-color:var(–gr);color:var(–gr)}
+.btngd{background:rgba(212,168,67,.1);border-color:var(–g);color:var(–g2)}
+.btnr{background:rgba(204,26,42,.08);border-color:#cc1a2a;color:#ff6677}
+.bsm{padding:6px 12px;width:auto;font-size:8px}
+.fr{display:flex;gap:6px}
+.fr .inp{margin-bottom:0;flex:1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.mini{background:var(–s);border:1px solid var(–b2);border-radius:2px;padding:9px}
+.ml{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–d);letter-spacing:1px;margin-bottom:3px}
+.mv{font-family:‘Cinzel’,serif;font-size:18px;font-weight:700;color:var(–w);line-height:1}
+.ms2{font-size:10px;color:var(–d);margin-top:2px}
+.alert{border-radius:2px;padding:10px 12px;margin-bottom:9px;border-left:2px solid}
+.ac{background:rgba(204,26,42,.07);border-color:var(–r);animation:cp 2.5s infinite}
+@keyframes cp{0%,100%{box-shadow:0 0 4px rgba(204,26,42,.1)}50%{box-shadow:0 0 14px rgba(204,26,42,.3)}}
+.aw{background:rgba(212,168,67,.07);border-color:var(–g)}
+.ag{background:rgba(26,153,85,.06);border-color:var(–gr)}
+.ai{background:rgba(123,47,255,.07);border-color:var(–p)}
+.al{font-family:‘Share Tech Mono’,monospace;font-size:7px;letter-spacing:2px;margin-bottom:3px}
+.ac .al{color:var(–r)}.aw .al{color:var(–g2)}.ag .al{color:var(–gr)}.ai .al{color:var(–p2)}
+.at{font-size:12px;color:var(–w2);line-height:1.5}
+.pb{margin-bottom:8px}
+.pbt{display:flex;justify-content:space-between;margin-bottom:3px}
+.pbl{font-size:11px;font-weight:500;color:var(–w2)}
+.pbv{font-family:‘Share Tech Mono’,monospace;font-size:9px}
+.ptr{height:5px;background:rgba(4,2,10,.8);border-radius:2px;overflow:hidden;border:1px solid var(–b)}
+.pf{height:100%;border-radius:2px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.pfp{background:linear-gradient(90deg,var(–p),var(–p2))}.pfg{background:linear-gradient(90deg,#1a9955,var(–gr))}.pfgd{background:linear-gradient(90deg,#7a5c1e,var(–g2))}
+.qg{background:var(–s);border:1px solid var(–b2);border-radius:3px;margin-bottom:8px;overflow:hidden;position:relative;box-shadow:0 0 15px rgba(123,47,255,.06)}
+.qg::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–p),transparent);opacity:.6}
+.qgh{padding:9px 12px;background:var(–s2);border-bottom:1px solid var(–b);display:flex;justify-content:space-between;align-items:center}
+.qgt{font-family:‘Share Tech Mono’,monospace;font-size:9px;letter-spacing:2px;color:var(–w2)}
+.qgm{display:flex;align-items:center;gap:8px}
+.qgc{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d)}
+.qgx{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–g2)}
+.qgp{height:2px;background:var(–b)}
+.qgf{height:100%;background:linear-gradient(90deg,var(–p),var(–g));transition:width .4s}
+.qi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(–b);cursor:pointer;position:relative;overflow:hidden}
+.qi:last-child{border-bottom:none}
+.qi.done{background:rgba(123,47,255,.03)}
+.qi:active::after{content:’’;position:absolute;inset:0;background:rgba(123,47,255,.08)}
+.qck{width:19px;height:19px;border:1px solid var(–b2);border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(–v);transition:all .2s;font-size:10px;color:var(–v)}
+.qck.on{background:var(–p);border-color:var(–p);box-shadow:0 0 15px rgba(123,47,255,.7),0 0 30px rgba(123,47,255,.3)}
+.qi.done .qck.on{animation:qp .3s ease}
+@keyframes qp{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+.qn{font-size:12px;font-weight:500;color:var(–w);line-height:1.4}
+.qi.done .qn{color:var(–gh);text-decoration:line-through}
+.qx{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–p2);margin-top:2px}
+.qcr{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–r);letter-spacing:1px;margin-top:1px}
+.cnt{font-family:‘Cinzel’,serif;font-size:64px;font-weight:900;text-align:center;line-height:1;margin:6px 0}
+.cntp{color:var(–w);text-shadow:0 0 30px var(–p),0 0 60px rgba(123,47,255,.3)}
+.cntg{color:var(–g2);text-shadow:0 0 20px var(–g),0 0 40px rgba(212,168,67,.2)}
+.cbtns{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.cbtn{padding:10px 18px;border-radius:2px;cursor:pointer;font-family:‘Cinzel’,serif;font-size:16px;font-weight:700;transition:all .15s;border:1px solid}
+.cbtn:active{transform:scale(.93)}
+.cbp{background:rgba(123,47,255,.12);border-color:var(–p);color:var(–p2)}
+.cbg{background:rgba(212,168,67,.1);border-color:var(–g);color:var(–g2)}
+.cbr2{padding:6px 14px;border-radius:2px;background:rgba(204,26,42,.08);border:1px solid rgba(204,26,42,.3);color:#ff6677;font-family:‘Share Tech Mono’,monospace;font-size:9px;cursor:pointer}
+.jb{background:var(–s);border:1px solid var(–b2);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.jb::before{content:’’;display:block;height:1px;background:linear-gradient(90deg,transparent,var(–p),var(–g),var(–p),transparent)}
+.jbh{padding:8px 12px;background:var(–s2);border-bottom:1px solid var(–b);display:flex;justify-content:space-between;align-items:center}
+.jbt{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:2px;color:var(–w2)}
+.jbd{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d)}
+.jbf{padding:7px 12px;border-top:1px solid var(–b);display:flex;justify-content:space-between;align-items:center}
+.jp{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d);font-style:italic;flex:1;padding-right:8px;line-height:1.5}
+.js{padding:5px 12px;background:rgba(123,47,255,.1);border:1px solid var(–p);border-radius:1px;color:var(–p2);font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.mdb{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:2px;margin-bottom:4px;background:rgba(4,2,10,.5);border:1px solid var(–b);cursor:pointer}
+.mdb.done{background:rgba(212,168,67,.04);border-color:rgba(212,168,67,.2)}
+.mdc{width:18px;height:18px;border-radius:50%;border:1px solid var(–b2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(–v);transition:all .2s}
+.mdb.done .mdc{background:var(–g2);border-color:var(–g2);box-shadow:0 0 8px rgba(212,168,67,.4)}
+.mdt{flex:1;font-size:12px;color:var(–w)}
+.mdb.done .mdt{color:var(–gh);text-decoration:line-through}
+.mdx{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–g2)}
+.tx{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:2px;margin-bottom:4px;background:rgba(4,2,10,.5);border:1px solid var(–b)}
+.txd{font-size:12px;font-weight:500;color:var(–w)}
+.txm{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d);margin-top:1px}
+.txi{font-family:‘Cinzel’,serif;font-size:13px;color:var(–gr)}
+.txo{font-family:‘Cinzel’,serif;font-size:13px;color:var(–r)}
+.txs{font-family:‘Cinzel’,serif;font-size:13px;color:var(–p2)}
+.wt{display:flex;gap:4px;margin-bottom:10px}
+.wd{flex:1;aspect-ratio:1;background:var(–s);border:1px solid var(–b);border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.wd.done{background:rgba(123,47,255,.08);border-color:var(–p)}
+.wd.today{border-color:var(–g)}
+.wdl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–d)}
+.wd.done .wdl{color:var(–p2)}.wd.today .wdl{color:var(–g2)}
+.wdd{width:5px;height:5px;border-radius:50%;background:var(–b);margin-top:3px}
+.wd.done .wdd{background:var(–p);box-shadow:0 0 5px var(–p)}
+.wd.today .wdd{background:var(–g);box-shadow:0 0 5px var(–g)}
+.tf{text-align:center;padding:14px;background:rgba(4,2,10,.7);border:1px solid var(–b2);border-radius:2px;margin-bottom:8px}
+.tt{font-family:‘Cinzel’,serif;font-size:44px;font-weight:900;color:var(–p2);text-shadow:0 0 20px var(–p);line-height:1}
+.tl{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d);letter-spacing:2px;margin-top:4px}
+.tbtns{display:flex;gap:6px}
+.tbtn{flex:1;padding:9px;border-radius:2px;font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:2px;cursor:pointer;border:1px solid;transition:all .2s}
+.aff{background:linear-gradient(135deg,rgba(123,47,255,.07),rgba(212,168,67,.04));border:1px solid rgba(123,47,255,.2);border-radius:3px;padding:14px;margin-bottom:8px;position:relative;overflow:hidden}
+.aff::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–p),var(–g),var(–p),transparent)}
+.affn{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–p);letter-spacing:2px;margin-bottom:5px}
+.afft{font-size:14px;font-weight:500;color:var(–w);line-height:1.6}
+.stg{border:1px solid var(–b);border-radius:2px;margin-bottom:6px;overflow:hidden}
+.stgh{padding:10px 12px;background:var(–s2);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.stgt{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:2px;color:var(–w2)}
+.stgb{font-family:‘Share Tech Mono’,monospace;font-size:7px;padding:2px 8px;border-radius:1px}
+.sbn{background:rgba(212,168,67,.12);color:var(–g2);border:1px solid #7a5c1e}
+.sbx{background:rgba(123,47,255,.1);color:var(–p2);border:1px solid var(–p)}
+.sbf{background:transparent;color:var(–gh);border:1px solid var(–gh)}
+.stgd{display:none;padding:11px 12px;font-size:12px;color:var(–d);line-height:1.7;border-top:1px solid var(–b)}
+.stgd.open{display:block}
+.stgd strong{color:var(–w2)}
+.law{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.law:last-child{border-bottom:none}
+.lawk{font-family:‘Cinzel’,serif;font-size:18px;color:var(–p2);flex-shrink:0;width:22px;line-height:1.2}
+.lawt{font-size:13px;font-weight:600;color:var(–w);margin-bottom:2px}
+.lawd{font-size:11px;color:var(–d);line-height:1.5}
+.vis{background:var(–s);border:1px solid var(–b2);border-radius:2px;padding:12px;margin-bottom:8px}
+.visl{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:3px;color:var(–p2);margin-bottom:6px}
+.mood{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.mb{padding:7px 10px;border-radius:2px;border:1px solid var(–b2);background:var(–v);color:var(–d);cursor:pointer;font-family:‘Share Tech Mono’,monospace;font-size:11px;transition:all .2s}
+.mb.on{background:rgba(123,47,255,.15);border-color:var(–p);color:var(–p2);box-shadow:0 0 8px rgba(123,47,255,.2)}
+.ar{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ar:last-child{border-bottom:none}
+.arl{flex:1;font-size:12px;color:var(–w2)}
+.arv{font-family:‘Cinzel’,serif;font-size:18px;color:var(–p2);width:26px;text-align:center}
+.abb{background:linear-gradient(90deg,var(–p),var(–g));height:3px;border-radius:1px;transition:width .3s}
+.lc{background:rgba(4,2,10,.5);border:1px solid var(–b);border-radius:2px;padding:10px 12px;margin-bottom:5px}
+.ln{font-size:13px;font-weight:600;color:var(–w)}
+.lp{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d);margin-top:1px}
+.lstat{font-family:‘Share Tech Mono’,monospace;font-size:8px;padding:2px 8px;border-radius:1px;margin-top:5px;display:inline-block}
+.lsc{background:rgba(100,100,100,.15);color:#888;border:1px solid #555}
+.lsw{background:rgba(212,168,67,.12);color:var(–g2);border:1px solid #7a5c1e}
+.lsh{background:rgba(204,26,42,.12);color:#ff6677;border:1px solid #cc1a2a}
+.lsp{background:rgba(26,153,85,.12);color:var(–gr);border:1px solid #1a9955}
+.rm{padding:8px 10px;border-radius:2px;margin-bottom:5px;background:rgba(4,2,10,.5);border:1px solid var(–b)}
+.rm.hit{border-color:rgba(26,153,85,.3);background:rgba(26,153,85,.03)}
+.rmt{display:flex;justify-content:space-between;margin-bottom:4px}
+.rml{font-size:12px;color:var(–w)}.rm.hit .rml{color:var(–d)}
+.rmv{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d)}
+.rmb{height:3px;background:var(–b);border-radius:1px;overflow:hidden}
+.rmf{height:100%;background:linear-gradient(90deg,var(–p),var(–gr));border-radius:1px}
+.wex{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(–b)}
+.wex:last-child{border-bottom:none}
+.wen{font-family:‘Cinzel’,serif;font-size:15px;color:var(–p2);flex-shrink:0;width:20px}
+.wet{font-size:13px;font-weight:500;color:var(–w)}
+.wed{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–p2);margin-top:1px}
+.wek{width:20px;height:20px;border:1px solid var(–b2);border-radius:2px;display:flex;align-items:center;justify-content:center;background:var(–v);cursor:pointer;font-size:10px;color:var(–v);transition:all .2s;flex-shrink:0}
+.wek.on{background:var(–gr);border-color:var(–gr);box-shadow:0 0 8px rgba(42,204,119,.4)}
+.lt{background:rgba(212,168,67,.03);border:1px solid rgba(212,168,67,.1);border-radius:2px;padding:10px;margin-bottom:5px}
+.ltd{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–g);margin-bottom:4px}
+.ltt{font-size:12px;color:var(–d);line-height:1.6}
+.bban{background:linear-gradient(135deg,rgba(204,26,42,.06),rgba(123,47,255,.04));border:1px solid rgba(204,26,42,.15);border-radius:3px;padding:14px;text-align:center;margin-bottom:10px;position:relative;overflow:hidden}
+.bban::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–r),transparent)}
+.bbant{font-family:‘Cinzel’,serif;font-size:16px;font-weight:700;color:var(–w);margin-bottom:3px}
+.bbans{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:#ff6677;letter-spacing:2px}
+.hm{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px}
+.hmc{width:16px;height:16px;border-radius:2px;background:rgba(123,47,255,.06);border:1px solid var(–b)}
+.hmc.l1{background:rgba(123,47,255,.2);border-color:var(–p)}
+.hmc.l2{background:rgba(123,47,255,.4);border-color:var(–p);box-shadow:0 0 4px rgba(123,47,255,.3)}
+.hmc.l3{background:rgba(123,47,255,.7);border-color:var(–p2);box-shadow:0 0 6px rgba(123,47,255,.5)}
+.hmc.ht{border-color:var(–g)!important}
+.bc{display:flex;align-items:flex-end;gap:4px;height:70px;margin-bottom:8px;padding:0 4px}
+.bcc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bcf{width:100%;border-radius:2px 2px 0 0;min-height:2px;background:linear-gradient(180deg,var(–p2),var(–p));transition:height .5s cubic-bezier(.34,1.56,.64,1)}
+.bcl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–d)}
+.ach{display:inline-flex;flex-direction:column;align-items:center;padding:10px;background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.2);border-radius:3px;margin:4px;min-width:70px}
+.ach.lk{opacity:.3;filter:grayscale(1)}
+.achi{font-size:28px;margin-bottom:4px}
+.achn{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–g2);letter-spacing:1px;text-align:center;line-height:1.3}
+.chc{background:linear-gradient(135deg,rgba(212,168,67,.08),rgba(123,47,255,.05));border:1px solid rgba(212,168,67,.3);border-radius:3px;padding:14px;margin-bottom:8px;position:relative;overflow:hidden;animation:chp 3s ease-in-out infinite}
+@keyframes chp{0%,100%{box-shadow:0 0 5px rgba(212,168,67,.1)}50%{box-shadow:0 0 20px rgba(212,168,67,.3)}}
+.chc::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–g),transparent)}
+.chl{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:3px;color:var(–g2);margin-bottom:6px}
+.cht{font-size:13px;font-weight:600;color:var(–w);line-height:1.5;margin-bottom:8px}
+.chr{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–g2)}
+.scard{background:linear-gradient(135deg,rgba(204,102,0,.08),rgba(123,47,255,.06));border:1px solid rgba(204,102,0,.25);border-radius:3px;padding:14px;margin-bottom:8px;position:relative;overflow:hidden}
+.scard::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#ff9933,transparent)}
+.scn{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:3px;color:#ff9933;margin-bottom:4px}
+.sct{font-family:‘Cinzel’,serif;font-size:18px;font-weight:700;color:var(–w);margin-bottom:6px}
+.scd{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–d)}
+.pp{background:rgba(4,2,10,.5);border:1px solid var(–b);border-radius:2px;padding:10px 12px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ppt{font-size:12px;color:var(–w2);line-height:1.5;flex:1}
+.cpb{padding:4px 10px;border-radius:1px;background:rgba(123,47,255,.1);border:1px solid var(–p);color:var(–p2);font-family:‘Share Tech Mono’,monospace;font-size:8px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ppl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–p2);margin-bottom:4px}
+.sop{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.sop:last-child{border-bottom:none}
+.sopn{font-family:‘Cinzel’,serif;font-size:14px;color:var(–p2);flex-shrink:0;width:20px}
+.sopt{font-size:12px;color:var(–w2);line-height:1.5}
+.cpl{background:rgba(4,2,10,.5);border:1px solid var(–b);border-radius:2px;padding:11px 12px;margin-bottom:6px}
+.cpln{font-size:14px;font-weight:600;color:var(–w)}
+.cplh{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–d);margin-top:1px}
+.cpls{font-family:‘Cinzel’,serif;font-size:16px;color:var(–gr);margin-top:4px}
+.cplno{font-size:11px;color:var(–d);margin-top:5px;line-height:1.4}
+.sms{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:2px;margin-bottom:4px;background:rgba(4,2,10,.5);border:1px solid var(–b)}
+.smse{font-size:18px;flex-shrink:0}
+.smst{font-size:12px;font-weight:600;color:var(–w)}
+.smsd{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–g);margin-top:2px}
+.smsn{font-size:11px;color:var(–d);margin-top:3px;line-height:1.4}
+.bnav{flex-shrink:0;background:var(–v);border-top:1px solid var(–b2);padding:5px 0 6px;position:relative}
+.bnav::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(–p),var(–g),var(–p),transparent);opacity:.4}
+.bni{display:flex;justify-content:space-around;overflow-x:auto;scrollbar-width:none}
+.bni::-webkit-scrollbar{display:none}
+.bnb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 5px;background:none;border:none;cursor:pointer;color:var(–gh);transition:all .2s;min-width:44px}
+.bnb.on{color:var(–p2)}
+.bnb.on .bnic{filter:drop-shadow(0 0 5px var(–p))}
+.bnic{font-size:15px}
+.bnl{font-family:‘Share Tech Mono’,monospace;font-size:6px;letter-spacing:1px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(–p)}
+</style>
+
+</head>
+<body>
+<div class="bg1"></div><div class="scan"></div><div class="bg2"></div><div class="bg3"></div>
+<div id="ptc"></div><div id="sf"></div><div id="toast"></div>
+
+<!-- LEVEL UP -->
+
+<div id="lvm"><div class="lvc">
+  <div class="lvr"><div class="lvring"></div><div class="lvring"></div><div class="lvring"></div><div class="lvc0"></div></div>
+  <div class="lvll">[ LEVEL UP ]</div>
+  <div class="lvn" id="lvn">7</div><div class="lvrank" id="lvrank">A-RANK</div>
+  <div class="lvmsg" id="lvmsg">The shadow grows stronger.</div>
+  <button class="lvbtn" onclick="closeLvl()">[ ACCEPT ]</button>
+</div></div>
+
+<!-- ACH MODAL -->
+
+<div id="achm"><div class="amc">
+  <div class="ami" id="ami">🏆</div>
+  <div class="aml">ACHIEVEMENT UNLOCKED</div>
+  <div class="amt" id="amt">FIRST BLOOD</div>
+  <div class="amd" id="amd">You made your first sale.</div>
+  <button class="amb" onclick="closeAch()">[ CLAIM ]</button>
+</div></div>
+
+<!-- OPENER -->
+
+<div id="sum">
+  <div class="sv"></div><div class="sg"></div>
+  <div class="sc stl"></div><div class="sc str"></div><div class="sc sbl"></div><div class="sc sbr"></div>
+  <div id="spar"></div>
+  <div class="sbox">
+    <div class="snl"><span class="snd"></span>SYSTEM NOTIFICATION</div>
+    <div class="stw"><div class="stitle"><span id="styp"></span><span class="scur" id="scur"></span></div></div>
+    <div class="scls">◈ SOVEREIGN HUNTER · VELDT MANAGEMENT</div>
+    <div class="sdiv"></div>
+    <div class="sls">
+      <div class="sl" id="sl1"><span class="si">▸</span><span>Loading hunter profile...</span></div>
+      <div class="sl" id="sl2"><span class="si">▸</span><span>Veldt Management — online</span></div>
+      <div class="sl" id="sl3"><span class="si">▸</span><span>Daily quests generated</span></div>
+      <div class="sl" id="sl4"><span class="si">▸</span><span id="sqt"></span></div>
+    </div>
+    <div class="scon">[ TAP TO ENTER THE SYSTEM ]</div>
+  </div>
+</div>
+
+<!-- APP -->
+
+<div id="app">
+  <div class="hdr">
+    <div class="hdr-r">
+      <div><div class="hdr-t">SOVEREIGN</div><div class="hdr-s" id="slab">◈ KING TATE · VELDT MANAGEMENT</div></div>
+      <div style="text-align:right"><div class="rb rba" id="rnkb">A-RANK</div><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--gh);margin-top:2px" id="hdate"></div></div>
+    </div>
+  </div>
+  <div class="hc">
+    <div class="hct">
+      <div><div class="hcn">KING TATE</div><div class="hcc">◈ SOVEREIGN HUNTER · BUILDER · FATHER</div></div>
+      <div><div class="hcl" id="hcl">6</div><div class="hcll">LEVEL</div></div>
+    </div>
+    <div class="sg4">
+      <div class="sc4"><span class="scv" id="sStr">0</span><span class="scl">STR</span></div>
+      <div class="sc4"><span class="scv" id="sInt">0</span><span class="scl">INT</span></div>
+      <div class="sc4"><span class="scv" id="sEnd">0</span><span class="scl">END</span></div>
+      <div class="sc4"><span class="scv" id="sCha">0</span><span class="scl">CHA</span></div>
+    </div>
+    <div class="xr"><span class="xl">POWER</span><span class="xn" id="xpt">0/200</span></div>
+    <div class="xt"><div class="xf" id="xpf" style="width:0%"></div><div class="xsh"></div></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="scores">
+    <div class="scc sch"><div class="svc" id="scH">0</div><div class="slc">HUNT</div></div>
+    <div class="scc scb2"><div class="svc" id="scB">0</div><div class="slc">BODY</div></div>
+    <div class="scc scm"><div class="svc" id="scM">0</div><div class="slc">MIND</div></div>
+  </div>
+  <div class="tbar" id="tbar"></div>
+  <div class="scrl" id="scrl">
+
+<!-- BRIEF -->
+
+<div class="sec on" id="sec-brief">
+  <div id="abox" class="alert ai"><div class="al" id="albl">SYSTEM</div><div class="at" id="atxt">Initializing...</div></div>
+  <div class="chc" id="chCard">
+    <div class="chl">⚡ DAILY CHALLENGE</div>
+    <div class="cht" id="chTxt">Loading...</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="chr" id="chRew">+50 XP</div>
+      <button class="btn btngd bsm" id="chBtn" onclick="doChallenge()" style="margin-bottom:0">COMPLETE</button>
+    </div>
+  </div>
+  <div class="sh">QUICK LOG</div>
+  <div class="card cg" style="display:flex;gap:7px;align-items:center;padding:9px 12px">
+    <input class="inp" type="number" id="qAmt" placeholder="$ amount" style="flex:1;margin-bottom:0">
+    <input class="inp" id="qDesc" placeholder="Source" style="flex:2;margin-bottom:0">
+    <button class="btn btng bsm" onclick="quickLog()" style="white-space:nowrap;margin-bottom:0">+ LOG</button>
+  </div>
+  <div class="sh">MOMENTUM</div>
+  <div class="card" style="text-align:center;padding:12px">
+    <div style="font-family:'Cinzel',serif;font-size:58px;font-weight:900;line-height:1;margin-bottom:3px" id="momN">0</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;margin-bottom:7px" id="momL">COLD</div>
+    <div class="ptr" style="height:7px"><div class="pf pfp" id="momB" style="width:0%"></div></div>
+  </div>
+  <div class="sh">GAP ANALYSIS</div>
+  <div class="g2">
+    <div class="mini"><div class="ml">REVENUE/MO</div><div class="mv" style="color:var(--gr);font-size:20px" id="gaR">$0</div></div>
+    <div class="mini"><div class="ml">GAP TO $15K</div><div class="mv" style="color:var(--r);font-size:20px" id="gaG">$15K</div></div>
+    <div class="mini"><div class="ml">IVY GREEN</div><div class="mv" style="color:var(--g2);font-size:20px" id="gaI">$0</div></div>
+    <div class="mini"><div class="ml">CREATORS</div><div class="mv" style="color:var(--p2);font-size:20px" id="gaC">2</div></div>
+  </div>
+  <div class="sh">SEASON</div>
+  <div class="scard">
+    <div class="scn" id="scn">SEASON 1</div>
+    <div class="sct" id="sct">THE FOUNDATION</div>
+    <div style="margin:8px 0"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:500;color:var(--w2)">Goal: $15K/month</span><span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#ff9933" id="spct">0%</span></div><div class="ptr" style="height:8px"><div class="pf" id="sbar" style="width:0%;background:linear-gradient(90deg,#cc6600,#ff9933)"></div></div></div>
+    <div class="scd" id="sdays">Day 1 of 90</div>
+  </div>
+  <div class="sh">MORNING COMMAND</div>
+  <div class="card">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d);letter-spacing:2px;margin-bottom:7px">ENERGY</div>
+    <div class="mood" id="engG"></div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d);letter-spacing:2px;margin-bottom:6px;margin-top:2px">MOOD</div>
+    <div class="mood" id="moodG"></div>
+  </div>
+  <div class="card">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d);letter-spacing:2px;margin-bottom:8px">TOP 3 TODAY</div>
+    <input class="inp" id="p1" placeholder="Priority 1">
+    <input class="inp" id="p2" placeholder="Priority 2">
+    <input class="inp" id="p3" placeholder="Priority 3">
+    <button class="btn" onclick="lockDay()">◈ LOCK IN THE DAY +25 XP</button>
+  </div>
+  <div class="sh">WEEK TRACKER</div>
+  <div class="card">
+    <div class="wt" id="wtrk"></div>
+    <div class="aff" style="margin-bottom:0"><div class="affn">TODAY'S COMMAND</div><div class="afft" id="daff">Loading...</div></div>
+  </div>
+  <div class="sh">FOCUS TIMER</div>
+  <div class="card">
+    <div class="tf"><div class="tt" id="tdisp">25:00</div><div class="tl" id="tlbl">DEEP WORK SESSION</div></div>
+    <div class="tbtns">
+      <button class="tbtn" style="background:rgba(123,47,255,.1);border-color:var(--p);color:var(--p2)" onclick="startTimer()">START</button>
+      <button class="tbtn" style="background:rgba(204,26,42,.07);border-color:#cc1a2a;color:#ff6677" onclick="resetTimer()">RESET</button>
+      <button class="tbtn" style="background:rgba(26,153,85,.07);border-color:#1a9955;color:var(--gr)" onclick="setTimer(5)">5 MIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- HUNT -->
+
+<div class="sec" id="sec-hunt">
+  <div class="sh">POST HIJACKING</div>
+  <div class="card">
+    <div style="display:flex;gap:6px;margin-bottom:8px" id="htabs">
+      <div style="flex:1;padding:7px;border-radius:2px;border:1px solid var(--c);background:rgba(26,136,204,.12);color:var(--c);cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;text-align:center" onclick="setHC('india',this)">INDIA</div>
+      <div style="flex:1;padding:7px;border-radius:2px;border:1px solid var(--b2);background:var(--v);color:var(--d);cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;text-align:center" onclick="setHC('jada',this)">JADA</div>
+    </div>
+    <div class="cnt cntg" id="hnum">0</div>
+    <div style="text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--d);margin-bottom:6px" id="hpct">0% of 10/day</div>
+    <div class="ptr" style="margin-bottom:8px"><div class="pf pfgd" id="hbar" style="width:0%"></div></div>
+    <div class="cbtns"><button class="cbtn cbg" onclick="addH(1)">+1</button><button class="cbtn cbg" onclick="addH(5)">+5</button></div>
+    <div style="text-align:center;margin-top:6px"><button class="cbr2" onclick="resetH()">RESET</button></div>
+  </div>
+  <div class="sh">DM COUNTER</div>
+  <div class="card">
+    <div class="cnt cntp" id="dmnum">0</div>
+    <div style="text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--d);margin-bottom:6px" id="dmpct">0% of 50/day</div>
+    <div class="ptr" style="margin-bottom:8px"><div class="pf pfp" id="dmbar" style="width:0%"></div></div>
+    <div class="cbtns"><button class="cbtn cbp" onclick="addDM(1)">+1</button><button class="cbtn cbp" onclick="addDM(5)">+5</button><button class="cbtn cbp" onclick="addDM(10)">+10</button></div>
+    <div style="text-align:center;margin-top:6px"><button class="cbr2" onclick="resetDM()">RESET</button></div>
+  </div>
+  <div class="sh">REVENUE CHART (7 DAYS)</div>
+  <div class="card"><div class="bc" id="revchart"></div></div>
+  <div class="sh">4-MESSAGE SEQUENCE</div>
+  <div class="card" style="background:linear-gradient(135deg,rgba(123,47,255,.08),rgba(212,168,67,.04));border-color:var(--b2)">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--p2);letter-spacing:2px;margin-bottom:10px">CONFIRMED 90% RESPONSE RATE · COPY IN PROMPT LIBRARY</div>
+    <div style="border-left:2px solid var(--p);padding-left:10px;margin-bottom:10px">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--g2);margin-bottom:3px">MSG 1 — OPENER</div>
+      <div style="font-size:12px;color:var(--w2);line-height:1.6">okay so you're just gonna follow and not say anything... thats bold 😏</div>
+    </div>
+    <div style="border-left:2px solid var(--p2);padding-left:10px;margin-bottom:10px">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--g2);margin-bottom:3px">MSG 2 — FEEL SEEN</div>
+      <div style="font-size:12px;color:var(--w2);line-height:1.6">lmao I like the boldness tho… most guys just lurk like scared little boys. you seem like you actually know what you want… so tell me daddy, what are you really here for?</div>
+    </div>
+    <div style="border-left:2px solid var(--g);padding-left:10px;margin-bottom:10px">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--g2);margin-bottom:3px">MSG 3 — EXCLUSIVITY + FOMO</div>
+      <div style="font-size:12px;color:var(--w2);line-height:1.6">I don't send this to everybody… but something about your energy made me want to be direct with you. I got some nasty shit I only show to certain guys… you might be one of them 😈</div>
+    </div>
+    <div style="border-left:2px solid var(--gr);padding-left:10px;margin-bottom:10px">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--g2);margin-bottom:3px">MSG 4 — THE OFFER ($75)</div>
+      <div style="font-size:12px;color:var(--w2);line-height:1.6">$75 gets you the full bundle right now (photos + video)<br>Just send it with "bundle" and I'll send everything immediately 💕</div>
+    </div>
+    <div style="background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.2);border-radius:2px;padding:8px;margin-bottom:8px">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--g2);letter-spacing:2px;margin-bottom:4px">UPSELL — 20 MIN AFTER PAYMENT</div>
+      <div style="font-size:11px;color:var(--d)">did you like it daddy? 😏 → yes → $150 vault upsell → hesitate → $300/hr offer</div>
+    </div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d)">200 DMs → ~180 conversations → 9-12 paid bundles/day at full volume</div>
+  </div>
+  <div class="sh">HUNT QUESTS</div>
+  <div id="g-hunt"></div>
+</div>
+
+<!-- EMPIRE -->
+
+<div class="sec" id="sec-empire">
+  <div class="sh">VELDT OVERVIEW</div>
+  <div class="g2">
+    <div class="mini"><div class="ml">COMBINED REV</div><div class="mv" style="color:var(--gr);font-size:20px" id="eRev">$0</div></div>
+    <div class="mini"><div class="ml">VELDT 35%</div><div class="mv" style="color:var(--g2);font-size:20px" id="eCut">$0</div></div>
+  </div>
+  <div class="sh">CREATOR ROSTER</div>
+  <div id="crList"></div>
+  <div class="card">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--p2);letter-spacing:2px;margin-bottom:8px">+ ADD CREATOR</div>
+    <input class="inp" id="ncN" placeholder="Name"><div class="fr"><input class="inp" id="ncH" placeholder="Handle" style="margin-bottom:0"><input class="inp" id="ncR" placeholder="Monthly $" type="number" style="margin-bottom:0"></div><div style="height:7px"></div>
+    <select class="inp" id="ncS"><option value="signed">Signed</option><option value="pending">Pending</option><option value="warm">Warm Lead</option></select>
+    <input class="inp" id="ncNt" placeholder="Notes..."><button class="btn btng" onclick="addCreator()">ADD TO ROSTER</button>
+  </div>
+  <div class="sh">CRM — LEADS</div>
+  <div class="card">
+    <div class="fr" style="margin-bottom:7px"><input class="inp" id="crmN" placeholder="Name/handle" style="margin-bottom:0"><input class="inp" id="crmP" placeholder="Platform" style="margin-bottom:0"></div>
+    <div class="fr" style="margin-bottom:7px"><select class="inp" id="crmS" style="margin-bottom:0"><option value="cold">Cold</option><option value="warm">Warm</option><option value="hot">Hot</option><option value="paid">Paid</option></select><input class="inp" id="crmSp" placeholder="$ spent" type="number" style="margin-bottom:0"></div>
+    <input class="inp" id="crmNt" placeholder="Notes / last message..."><button class="btn" onclick="addLead()">ADD LEAD</button>
+  </div>
+  <div id="crmList"></div>
+  <div class="sh">CLIENT VIP PROFILES</div>
+  <div class="card">
+    <div class="fr" style="margin-bottom:7px"><input class="inp" id="vipN" placeholder="Client name" style="margin-bottom:0"><input class="inp" id="vipP" placeholder="Platform" style="margin-bottom:0"></div>
+    <input class="inp" id="vipSp" placeholder="Total spent $" type="number">
+    <input class="inp" id="vipPr" placeholder="What they buy...">
+    <input class="inp" id="vipNt" placeholder="Notes...">
+    <button class="btn btngd" onclick="addVIP()">ADD VIP CLIENT</button>
+  </div>
+  <div id="vipList"></div>
+  <div class="sh">VELDT STAGES</div>
+  <div class="stg"><div class="stgh" onclick="togStg(this)"><div class="stgt">STAGE 1 — PROOF OF CONCEPT</div><div class="stgb sbn">NOW</div></div><div class="stgd open"><strong>Target:</strong> $2K-$5K/month · <strong>Creators:</strong> 2-3<br><strong>Goal:</strong> India + Jada consistent. Third creator signed. LLC filed.</div></div>
+  <div class="stg"><div class="stgh" onclick="togStg(this)"><div class="stgt">STAGE 2 — ESTABLISHMENT</div><div class="stgb sbx">NEXT</div></div><div class="stgd"><strong>Target:</strong> $5K-$10K/month · 4-6 creators. Each new creator at $2K avg adds $700/month.</div></div>
+  <div class="stg"><div class="stgh" onclick="togStg(this)"><div class="stgt">STAGE 3 — SCALING</div><div class="stgb sbf">FUTURE</div></div><div class="stgd"><strong>Target:</strong> $10K-$20K · CEO role. Strategy only. Ivy Green. Boys stable.</div></div>
+  <div class="stg"><div class="stgh" onclick="togStg(this)"><div class="stgt">STAGE 4 — SOVEREIGN</div><div class="stgb sbf">VISION</div></div><div class="stgd"><strong>Target:</strong> $20K-$50K+/month · Founder. Veldt is what Amour and Sire inherit.</div></div>
+  <div class="sh">CONTENT SCHEDULE</div>
+  <div class="card">
+    <div class="fr"><select class="inp" id="schDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select><input class="inp" type="time" id="schT"></div>
+    <div class="fr"><select class="inp" id="schC"><option value="india">India</option><option value="jada">Jada</option><option value="indiaxslim">@indiaxslim</option></select><select class="inp" id="schPl"><option>X</option><option>IG</option><option>Threads</option></select></div>
+    <input class="inp" id="schD" placeholder="What to post..."><button class="btn" onclick="addSched()">ADD TO SCHEDULE</button>
+    <div id="schedL"></div>
+  </div>
+  <div class="sh">PROMPT LIBRARY</div>
+  <div id="promptL"></div>
+  <div class="card">
+    <div class="fr" style="margin-bottom:7px"><input class="inp" id="plL" placeholder="Label" style="margin-bottom:0"></div>
+    <textarea class="ta" id="plT" placeholder="Paste prompt..." style="min-height:60px;border:1px solid var(--b);border-radius:2px;margin-bottom:7px"></textarea>
+    <button class="btn" onclick="addPrompt()">SAVE PROMPT</button>
+  </div>
+  <div class="sh">VELDT SOP</div>
+  <div class="card" id="sopC"></div>
+</div>
+
+<!-- BODY -->
+
+<div class="sec" id="sec-body">
+  <div class="sh">TODAY'S WORKOUT</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+      <div style="font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--w)" id="wkN">PUSH</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d)" id="wkD"></div>
+    </div>
+    <div id="wkL"></div>
+    <button class="btn btng" style="margin-top:8px" onclick="wkDone()">WORKOUT COMPLETE +25 XP</button>
+  </div>
+  <div class="sh">BODY STATS</div>
+  <div class="card">
+    <div class="fr"><div style="flex:1"><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--d);margin-bottom:3px">WEIGHT (LBS)</div><input class="inp" type="number" id="bsW" placeholder="0" style="margin-bottom:0" oninput="saveBs('weight',this.value)"></div><div style="flex:1"><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--d);margin-bottom:3px">HEIGHT</div><input class="inp" id="bsH" placeholder="5'11" style="margin-bottom:0" oninput="saveBs('height',this.value)"></div></div>
+    <div style="height:7px"></div>
+    <div class="fr"><div style="flex:1"><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--d);margin-bottom:3px">WATER (oz)</div><input class="inp" type="number" id="bsWt" placeholder="0" style="margin-bottom:0" oninput="saveBs('water',this.value)"></div><div style="flex:1"><div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--d);margin-bottom:3px">SLEEP (hrs)</div><input class="inp" type="number" id="bsSl" placeholder="0" style="margin-bottom:0" oninput="saveBs('sleep',this.value)"></div></div>
+  </div>
+  <div class="sh">30-DAY HEATMAP</div>
+  <div class="card"><div class="hm" id="hmMap"></div><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d)">Darker = more XP earned</div></div>
+  <div class="sh">BODY QUESTS</div><div id="g-body"></div>
+</div>
+
+<!-- MIND -->
+
+<div class="sec" id="sec-mind">
+  <div class="sh">MIND QUESTS</div><div id="g-mind"></div>
+  <div class="sh">DAILY INSIGHT</div>
+  <div class="jb"><div class="jbh"><div class="jbt">INSIGHT OF THE DAY</div></div><textarea class="ta" id="insL" placeholder="What did you learn today that could make you money?"></textarea><div class="jbf"><div class="jp">Knowledge only compounds if you write it down.</div><button class="js" onclick="sf('insL')">LOG</button></div></div>
+  <div class="sh">WINS ARCHIVE</div>
+  <div class="card">
+    <div class="fr" style="margin-bottom:7px"><input class="inp" id="winT" placeholder="Log a win — big or small..." style="margin-bottom:0;flex:3"><button class="btn btngd bsm" onclick="addWin()" style="white-space:nowrap;margin-bottom:0">+ WIN</button></div>
+    <div id="winL"></div>
+  </div>
+  <div class="sh">MOOD HISTORY</div>
+  <div class="card"><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d);letter-spacing:2px;margin-bottom:8px">LAST 7 DAYS ENERGY</div><div class="bc" id="moodChart" style="height:55px"></div></div>
+  <div class="sh">READING LIST</div>
+  <div class="card">
+    <div class="fr"><input class="inp" id="bkT" placeholder="Title" style="margin-bottom:0"><input class="inp" id="bkA" placeholder="Author" style="margin-bottom:0"></div><div style="height:6px"></div>
+    <input class="inp" id="bkK" placeholder="Key lesson..."><button class="btn" onclick="addBook()">ADD BOOK</button>
+    <div id="bkL"></div>
+  </div>
+</div>
+
+<!-- LEGACY -->
+
+<div class="sec" id="sec-legacy">
+  <div class="sh">FATHERHOOD QUESTS</div><div id="g-legacy"></div>
+  <div class="sh">AMOUR & SIRE — MILESTONES</div>
+  <div class="card">
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <div style="flex:1;padding:7px;border-radius:2px;border:1px solid var(--g);background:rgba(212,168,67,.1);color:var(--g2);cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:9px;text-align:center" onclick="setSon('amour',this)">AMOUR</div>
+      <div style="flex:1;padding:7px;border-radius:2px;border:1px solid var(--b2);background:var(--v);color:var(--d);cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:9px;text-align:center" onclick="setSon('sire',this)">SIRE</div>
+    </div>
+    <input class="inp" id="msE" placeholder="Emoji (👣)"><input class="inp" id="msT" placeholder="Milestone title"><input class="inp" id="msN" placeholder="What happened...">
+    <button class="btn btngd" onclick="addSonMs()">SAVE MILESTONE</button>
+    <div id="sonL"></div>
+  </div>
+  <div class="sh">FREEDOM MILESTONES</div><div id="fmList"></div>
+  <div class="sh">LETTERS TO AMOUR & SIRE</div>
+  <div class="jb"><div class="jbh"><div class="jbt">WRITE TO YOUR SONS</div><div class="jbd" id="ltD"></div></div><textarea class="ta" id="ltT" placeholder="Write to them. They will read this one day..."></textarea><div class="jbf"><div class="jp">Amour is watching. Build accordingly.</div><button class="js" onclick="saveLetter()">SAVE ❤</button></div></div>
+  <div id="ltH"></div>
+  <div class="sh">DAD RETIREMENT FUND</div>
+  <div class="card cgold">
+    <div style="font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:var(--g2)" id="dadD">$0</div>
+    <div class="ptr" style="height:5px;margin:6px 0 10px"><div class="pf pfgd" id="dadB" style="width:0%"></div></div>
+    <div class="fr"><input class="inp" type="number" id="dadI" placeholder="Add amount..." style="margin-bottom:0"><button class="btn btngd bsm" onclick="addDad()" style="white-space:nowrap">+ ADD</button></div>
+  </div>
+</div>
+
+<!-- BOND -->
+
+<div class="sec" id="sec-bond">
+  <div class="bban"><div class="bbant">KING TATE & HAILEY</div><div class="bbans">TAKING IT SLOW · SHOWING UP · FOR THE BOYS</div></div>
+  <div class="card" style="background:rgba(204,26,42,.03);border-color:rgba(204,26,42,.1);margin-bottom:10px"><div style="font-size:13px;color:var(--d);line-height:1.7;font-style:italic">No conflict. No pressure. One genuine moment per day. Protecting this relationship protects your sons.</div></div>
+  <div class="sh">BOND QUESTS</div><div id="g-bond"></div>
+</div>
+
+<!-- VAULT -->
+
+<div class="sec" id="sec-vault">
+  <div class="sh">60 / 30 / 10</div>
+  <div class="card cg">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--d);letter-spacing:2px;margin-bottom:4px">MONTHLY REVENUE TARGET</div>
+    <div style="font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:var(--gr)" id="vTot">$0</div>
+    <div class="g3" style="margin-top:10px">
+      <div class="mini"><div class="ml">60% OPERATE</div><div class="mv" style="font-size:16px;color:var(--gr)" id="s60">$0</div><div class="ms2">Chime</div></div>
+      <div class="mini"><div class="ml">30% SAVE</div><div class="mv" style="font-size:16px;color:var(--p2)" id="s30">$0</div><div class="ms2">Vault</div></div>
+      <div class="mini"><div class="ml">10% GIVE</div><div class="mv" style="font-size:16px;color:var(--g2)" id="s10">$0</div></div>
+    </div>
+    <input class="inp" type="number" id="incT" placeholder="Set monthly target $" oninput="setTarget(this.value)" style="margin-top:8px;margin-bottom:0">
+  </div>
+  <div class="sh">TAX RESERVE (25%)</div>
+  <div class="card" style="border-color:rgba(204,102,0,.3)">
+    <div style="font-family:'Cinzel',serif;font-size:28px;font-weight:700;color:var(--g2)" id="taxR">$0</div>
+    <div style="font-size:11px;color:var(--d);margin-top:4px">Auto-calculated from income. This is already owed.</div>
+  </div>
+  <div class="sh">NET WORTH</div>
+  <div class="card">
+    <div class="fr" style="margin-bottom:7px"><input class="inp" id="nwA" placeholder="Assets $" type="number" style="margin-bottom:0"><input class="inp" id="nwL" placeholder="Liabilities $" type="number" style="margin-bottom:0"></div>
+    <button class="btn" onclick="updateNW()">UPDATE NET WORTH</button>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--d)">NET WORTH</div><div style="font-family:'Cinzel',serif;font-size:28px" id="nwD">$0</div></div>
+  </div>
+  <div class="sh">LOG TRANSACTION</div>
+  <div class="card">
+    <input class="inp" id="txDs" placeholder="Description">
+    <div class="fr"><input class="inp" type="number" id="txAm" placeholder="Amount $" style="margin-bottom:0"><select class="inp" id="txTy" style="margin-bottom:0"><option value="income">💚 Income</option><option value="expense">🔴 Expense</option><option value="savings">💜 Savings</option></select></div>
+    <div style="height:7px"></div>
+    <select class="inp" id="txCt"><option value="DM sale">DM sale</option><option value="Custom">Custom content</option><option value="VIP">VIP</option><option value="Food">Food</option><option value="Phone">Phone</option><option value="Business">Business</option><option value="Ivy Green">Ivy Green fund</option><option value="Other">Other</option></select>
+    <button class="btn btng" onclick="addTx()">LOG TRANSACTION</button>
+  </div>
+  <div class="sh">TRANSACTIONS</div>
+  <div id="txL"></div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d)">RUNNING BALANCE</div>
+    <div style="font-family:'Cinzel',serif;font-size:20px" id="txBal">$0</div>
+  </div>
+  <div class="sh">IVY GREEN FUND</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><div style="font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:var(--gr)" id="ivyD">$0</div><div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--d)">/ $4,000</div></div>
+    <div class="ptr" style="height:8px;margin-bottom:4px"><div class="pf pfg" id="ivyB" style="width:0%"></div></div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d);margin-bottom:10px" id="ivyP">0% · Hackensack NJ</div>
+    <div class="fr"><input class="inp" type="number" id="ivyI" placeholder="Add to fund..." style="margin-bottom:0"><button class="btn btng bsm" onclick="addIvy()" style="white-space:nowrap">+ ADD</button></div>
+  </div>
+  <div class="sh">SAVINGS PROJECTION</div>
+  <div class="card" id="savPrj"></div>
+  <div class="sh">REVENUE MILESTONES</div><div id="rmL"></div>
+  <div class="sh">VAULT QUESTS</div><div id="g-vault"></div>
+</div>
+
+<!-- ACHIEVE -->
+
+<div class="sec" id="sec-ach">
+  <div class="sh">SEASON</div>
+  <div class="scard">
+    <div class="scn" id="achSN">SEASON 1</div><div class="sct" id="achST">THE FOUNDATION</div>
+    <div style="margin:8px 0"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:500;color:var(--w2)">Progress</span><span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#ff9933" id="achSP">0%</span></div><div class="ptr" style="height:8px"><div class="pf" id="achSB" style="width:0%;background:linear-gradient(90deg,#cc6600,#ff9933)"></div></div></div>
+    <div class="scd" id="achSD">Day 1 of 90</div><div style="height:10px"></div>
+    <button class="btn" style="border-color:#ff9933;color:#ff9933;background:rgba(204,102,0,.1)" onclick="newSeason()">START NEW SEASON</button>
+  </div>
+  <div class="sh">ACHIEVEMENTS</div>
+  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px" id="achBdg"></div>
+  <div class="sh">TODAY'S XP BREAKDOWN</div>
+  <div class="card" id="xpBk"></div>
+  <div class="sh">XP MULTIPLIERS</div>
+  <div class="card"><div style="font-size:12px;color:var(--d);line-height:1.8">⚡ <strong style="color:var(--g2)">Sunday</strong> — 2× XP on all EMPIRE quests<br>⚡ <strong style="color:var(--p2)">8-11PM</strong> — Every DM earns 2× XP<br>⚡ <strong style="color:var(--gr)">5+ day streak</strong> — +10 XP per quest<br>⚡ <strong style="color:var(--r)">Daily challenge</strong> — +50 bonus XP</div></div>
+</div>
+
+<!-- CODE -->
+
+<div class="sec" id="sec-code">
+  <div class="sh">THE 10 LAWS</div><div class="card" id="lawsC"></div>
+  <div class="sh">PROJECT DIRECT</div><div class="card" id="pdC"></div>
+  <div class="sh">DAILY CODE CHECK</div><div id="g-code"></div>
+</div>
+
+<!-- JOURNAL -->
+
+<div class="sec" id="sec-journal">
+  <div class="jb">
+    <div class="jbh"><div class="jbt">SOVEREIGN LOG</div><div class="jbd" id="jDate"></div></div>
+    <div style="padding:8px 12px;background:rgba(123,47,255,.04);border-bottom:1px solid var(--b)"><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--p2);margin-bottom:2px">TODAY'S PROMPT</div><div style="font-size:12px;color:var(--d);font-style:italic;line-height:1.6" id="jPrm"></div></div>
+    <textarea class="ta" id="jMain" placeholder="Raw truth only. No filter."></textarea>
+    <div class="jbf"><button class="js" style="background:transparent;border:1px solid var(--gh);color:var(--gh);margin-right:6px" onclick="nextPrm()">NEW PROMPT</button><button class="js" onclick="sf('jMain')">SAVE</button></div>
+  </div>
+  <div class="jb"><div class="jbh"><div class="jbt">GRATITUDE</div></div><textarea class="ta" id="jGrat" placeholder="3 genuine things..." style="min-height:60px"></textarea><div class="jbf"><div class="jp">Stack the evidence of a good life.</div><button class="js" onclick="sf('jGrat')">SAVE</button></div></div>
+  <div class="jb"><div class="jbh"><div class="jbt">TODAY'S WINS</div></div><textarea class="ta" id="jWins" placeholder="Every W gets logged." style="min-height:60px"></textarea><div class="jbf"><div class="jp">Stack the proof that you are that man.</div><button class="js" onclick="sf('jWins')">SAVE</button></div></div>
+  <div class="jb"><div class="jbh"><div class="jbt">SHADOW LOG</div><div class="jbd" id="shDate"></div></div><textarea class="ta" id="jShad" placeholder="Where did the old version show up today?" style="min-height:60px"></textarea><div class="jbf"><div class="jp">The shadow you name loses its power.</div><button class="js" onclick="saveShad()">LOG</button></div></div>
+  <div class="sh">SHADOW HISTORY</div><div id="shadH"></div>
+</div>
+
+<!-- SOVEREIGN -->
+
+<div class="sec" id="sec-sov">
+  <div class="sh">DAILY RATING</div>
+  <div class="card"><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--d);margin-bottom:8px;letter-spacing:2px">HOW DID YOU SHOW UP?</div><div class="mood" id="rateG"></div></div>
+  <div class="sh">WEEKLY ASSESSMENT</div><div class="card" id="assC"></div>
+  <div class="sh">AFFIRMATIONS</div><div id="affL"></div>
+  <div class="sh">VISION</div>
+  <div class="vis"><div class="visl">1 YEAR — 2027</div><textarea class="ta" id="vis1" placeholder="Where are you? What does Veldt look like?" style="min-height:80px;border:1px solid var(--b);border-radius:2px;margin-top:5px"></textarea></div>
+  <div class="vis"><div class="visl">3 YEARS — 2029</div><textarea class="ta" id="vis3" placeholder="King Tate at 27. What has been built?" style="min-height:60px;border:1px solid var(--b);border-radius:2px;margin-top:5px"></textarea></div>
+  <div class="vis"><div class="visl">10 YEARS — 2036</div><textarea class="ta" id="vis10" placeholder="What do Amour and Sire inherit?" style="min-height:60px;border:1px solid var(--b);border-radius:2px;margin-top:5px"></textarea></div>
+  <button class="btn btngd" onclick="saveVis()">ENGRAVE THE VISION</button>
+  <div class="sh">SOVEREIGN PROMPTS</div>
+  <div class="card"><div style="font-size:12px;color:var(--d);line-height:2.3">⚔ What would the Shadow Monarch version of me do today that I'm avoiding?<br>⚔ What pattern am I still carrying that needs to be destroyed?<br>⚔ Where did comfort beat discipline today?<br>⚔ Am I building or just surviving right now?<br>⚔ Did I protect my peace today — or give it away?<br>⚔ What does a billionaire do that I didn't do today?<br>⚔ Who am I becoming and is that person enough?</div></div>
+</div>
+
+  </div><!-- end scrl -->
+  <div class="bnav"><div class="bni" id="bnav"></div></div>
+</div><!-- end app -->
+
+<script>
+window.onerror=function(m,s,l){var b=document.getElementById('sum');if(b&&!b.classList.contains('gone')){b.innerHTML='<div style="color:#ff3344;font-family:monospace;font-size:12px;padding:24px;text-align:center">ERR: '+m+'<br>line '+l+'<br><br>Tap to continue</div>';b.onclick=function(){dismissSum();setTimeout(function(){try{init();}catch(e){}},100);};}return false;};
+
+var TABS=[{id:'brief',l:'BRIEF',i:'📋'},{id:'hunt',l:'HUNT',i:'⚔️'},{id:'empire',l:'EMPIRE',i:'👑'},{id:'body',l:'BODY',i:'🔥'},{id:'mind',l:'MIND',i:'🧠'},{id:'legacy',l:'LEGACY',i:'🏛'},{id:'bond',l:'BOND',i:'💙'},{id:'vault',l:'VAULT',i:'💰'},{id:'ach',l:'ACHIEVE',i:'🏆'},{id:'code',l:'CODE',i:'⚖️'},{id:'journal',l:'JOURNAL',i:'📖'},{id:'sov',l:'SOVEREIGN',i:'♾️'}];
+var QS=['Arise. The shadow monarch does not sleep in.','Amour and Sire are watching. Build worthy.','Law X: Show up especially when it is hard.','Two thousand is where you start. Not where you stay.','The impossible is what people called it before you did it.','Your father\'s retirement is funded by your consistency today.','Hailey is showing up. So are you. Keep going.'];
+var AFFS=['I am King Tate. I build empires for Amour and Sire and nothing will stop me.','I am the system. Discipline is my superpower and I use it every single day.','Every dollar I earn moves Amour and Sire closer to the life they deserve.','I show up especially when it\'s hard. That is the only separator.','Amour and Sire will never wonder if their father tried. He showed up every day.','I am generational, not just personal. The Tate name means something.','The impossible is temporary. My will is permanent. I do not quit.','I protect my peace. Drama is a luxury I cannot afford. I remove it.','I am cash flow first. I build first. I execute first. I am sovereign.','My father\'s retirement is being funded by my discipline today.','I am A-Rank and climbing. The Shadow Monarch is not a question of if. Only when.','Hailey is showing up. So am I. We are building something worth having.'];
+var PRMS=['What would the Shadow Monarch version of you do today that you\'re avoiding?','If Amour and Sire could see every decision you made this week what would they think?','What is the one thing you keep postponing that would change everything?','Where is the shadow winning right now? Name it specifically.','Describe the day you move into Ivy Green. Every detail. Make it real.','What would retiring your father look like? First thing you do?','What is the version of you in 3 years telling today\'s you?','Law II says your sons come first. How did that show up in your actions today?','What are you tolerating right now that you should not be?','You are INTJ. What is broken in your system right now and how do you fix it?','What does financial freedom feel like on a Tuesday morning? Describe it.','If you could send Amour and Sire a letter from this exact moment what would it say?'];
+var CHS=[{t:'Send 75 DMs today instead of 50. Push the ceiling.',r:'+50 XP',x:50},{t:'Post hijack on 3 different viral accounts.',r:'+50 XP',x:50},{t:'Log every single dollar in and out today. Zero gaps.',r:'+50 XP',x:50},{t:'Write a letter to Amour and Sire today.',r:'+50 XP',x:50},{t:'Identify and message 2 new creator recruits.',r:'+50 XP',x:50},{t:'Complete ALL body quests today. Not just some. All.',r:'+50 XP',x:50},{t:'Read for 45 minutes instead of 20.',r:'+50 XP',x:50},{t:'Reactivate 5 leads who have gone cold.',r:'+75 XP',x:75},{t:'Post for both India AND Jada on X and IG today.',r:'+50 XP',x:50},{t:'Add $50 to the Ivy Green fund today.',r:'+50 XP',x:50},{t:'Complete every single quest in one category — 100% clean.',r:'+75 XP',x:75},{t:'Have the board meeting with Jada. Set numbers for the week.',r:'+75 XP',x:75}];
+var ACHS=[{id:'a1',icon:'📨',name:'FIRST CONTACT',desc:'Send your first DM',chk:function(S){return(S.dmCount||0)>=1;}},{id:'a2',icon:'⚔️',name:'OUTREACH MACHINE',desc:'Hit 50 DMs in a day',chk:function(S){return(S.dmCount||0)>=50;}},{id:'a3',icon:'💰',name:'FIRST BLOOD',desc:'Log your first income',chk:function(S){var t=S.transactions||[];for(var i=0;i<t.length;i++){if(t[i].type==='income')return true;}return false;}},{id:'a4',icon:'🎯',name:'THE THOUSAND',desc:'Hit $1,000 total revenue',chk:function(S){return getTR(S)>=1000;}},{id:'a5',icon:'🔥',name:'FIVE FIGURES',desc:'Hit $5,000 total revenue',chk:function(S){return getTR(S)>=5000;}},{id:'a6',icon:'👑',name:'TEN K KING',desc:'Hit $10,000 total revenue',chk:function(S){return getTR(S)>=10000;}},{id:'a7',icon:'🌟',name:'SEVEN DAY WARRIOR',desc:'7-day streak',chk:function(S){return(S.streak||0)>=7;}},{id:'a8',icon:'💎',name:'IRON WILL',desc:'30-day streak',chk:function(S){return(S.streak||0)>=30;}},{id:'a9',icon:'⚡',name:'C-RANK ASCENSION',desc:'Reach Level 10',chk:function(S){return calcLvl(calcXP(S))>=10;}},{id:'a10',icon:'🏢',name:'AGENCY ESTABLISHED',desc:'Sign 3 creators',chk:function(S){var c=S.creators||[];var n=0;for(var i=0;i<c.length;i++){if(c[i].status==='signed')n++;}return n>=3;}},{id:'a11',icon:'🏠',name:'IVY GREEN BOUND',desc:'Save $1,000 toward Ivy Green',chk:function(S){return(S.ivySaved||0)>=1000;}},{id:'a12',icon:'💌',name:'WORDS FOR THE FUTURE',desc:'Write first letter to sons',chk:function(S){return(S.boysLetters||[]).length>=1;}}];
+var LAWS=[{n:'I',t:'No Excuses. Ever.',d:'Excuses are the language of those who stay broke and forgotten.'},{n:'II',t:'My Sons Come First.',d:'Every major decision passes through this filter.'},{n:'III',t:'Build Before You Consume.',d:'No entertainment until the work is done. Earn your rest.'},{n:'IV',t:'Control the Reaction.',d:'You cannot control what happens. You control everything that follows.'},{n:'V',t:'Cash Flow Before Everything.',d:'No logos. No branding. Until money is moving.'},{n:'VI',t:'Protect the Peace.',d:'Drama is a luxury you cannot afford. Remove it ruthlessly.'},{n:'VII',t:'A Man Who Reads Leads.',d:'30 minutes of learning daily separates you from 95%.'},{n:'VIII',t:'The Body Is the Weapon.',d:'Weak body, weak mind, weak results.'},{n:'IX',t:'Generational, Not Just Personal.',d:'Amour is watching. Build accordingly.'},{n:'X',t:'Show Up Especially When It\'s Hard.',d:'That is the only separator between sovereign and ordinary.'}];
+var PD=['Payment before content. Always.','No free content. Ever.','Qualify fast — 3 seconds per lead.','Always leave a door open.','Upsell every buyer.','Track every client.','Direct only — no platform cut.','Post before you pitch.','Three posts daily minimum.','Sunday is content and strategy day.'];
+var SOP=['Start every day by opening SOVEREIGN and checking the alert. It tells you the most important thing first.','Post for India and Jada before 1PM. Content drives traffic. Traffic drives DMs.','Run 50 DMs minimum — Challenger opener only. Three windows: before noon, noon-5PM, after 7PM.','10 post hijacks per account per day. Sports, comedy, lifestyle accounts with 500+ replies.','Follow up every warm lead within 48 hours. Use the CRM. Never lose a lead to forgetfulness.','Log every dollar in and out same day. 60/30/10 applies to every payment, no exceptions.','Sunday 7PM board meeting with Jada. Review numbers, set targets, audit what worked.','No free content. No discounts. Full price or the door. Every exception trains buyers to wait.'];
+var RANKS=[{min:1,max:4,l:'E-RANK',c:'rbe'},{min:5,max:9,l:'D-RANK',c:'rbd'},{min:10,max:14,l:'C-RANK',c:'rbc'},{min:15,max:19,l:'B-RANK',c:'rbb'},{min:20,max:29,l:'A-RANK',c:'rba'},{min:30,max:49,l:'S-RANK',c:'rbs'},{min:50,max:74,l:'NATIONAL LEVEL',c:'rbnl'},{min:75,max:999,l:'SHADOW MONARCH',c:'rbsm'}];
+var WKS=[{n:'PUSH',e:[{n:'Push-Ups',d:'4×20'},{n:'Pike Push-Ups',d:'3×12'},{n:'Diamond Push-Ups',d:'3×10'},{n:'Dips',d:'3×15'},{n:'Plank',d:'3×60s'}]},{n:'PULL',e:[{n:'Pull-Ups/Negatives',d:'4×max'},{n:'Australian Rows',d:'3×12'},{n:'Bicep Curls',d:'3×15'},{n:'Towel Rows',d:'3×10'},{n:'Dead Hangs',d:'3×30s'}]},{n:'LEGS',e:[{n:'Squats',d:'4×25'},{n:'Lunges',d:'3×20 each'},{n:'Jump Squats',d:'3×15'},{n:'Wall Sit',d:'3×60s'},{n:'Calf Raises',d:'4×30'}]},{n:'CORE+CARDIO',e:[{n:'Burpees',d:'4×10'},{n:'Mountain Climbers',d:'3×30s'},{n:'Bicycle Crunches',d:'3×20'},{n:'Leg Raises',d:'3×15'},{n:'30 Min Walk/Run',d:'steady pace'}]},{n:'PUSH 2',e:[{n:'Push-Ups',d:'4×25'},{n:'Wide Push-Ups',d:'3×15'},{n:'Tricep Ext.',d:'3×12'},{n:'Shoulder Press',d:'3×12'},{n:'Side Plank',d:'3×45s each'}]},{n:'FULL BODY',e:[{n:'Push-Ups',d:'3×15'},{n:'Squats',d:'3×20'},{n:'Pull-Ups/Rows',d:'3×max'},{n:'Lunges',d:'3×15 each'},{n:'Plank',d:'3×60s'}]},{n:'REST',e:[{n:'20 Min Walk',d:'think and plan'},{n:'Full Body Stretch',d:'10-15 min'},{n:'Meditation',d:'10 min'},{n:'Foam Roll',d:'back and quads'},{n:'Reflect on the week',d:'what is working?'}]}];
+var ASSESS=['Veldt Operations','Outreach & DMs','Content Quality','Body & Health','Mental Clarity','Fatherhood — Amour & Sire','Financial Discipline','Sovereign Mindset'];
+var HUNT_Q=[{id:'hq1',g:'REVENUE OPS',n:'Post for India before 1PM',xp:15,cat:'hunt'},{id:'hq2',g:'REVENUE OPS',n:'Post for Jada before 1PM',xp:15,cat:'hunt'},{id:'hq3',g:'REVENUE OPS',n:'Check analytics both accounts 10 min',xp:10,cat:'hunt'},{id:'hq4',g:'REVENUE OPS',n:'1 hour locked-in operator work',xp:20,cat:'hunt'},{id:'hq5',g:'OUTREACH',n:'10 DMs before noon',xp:10,cat:'hunt'},{id:'hq6',g:'OUTREACH',n:'10 DMs noon to 5PM',xp:10,cat:'hunt'},{id:'hq7',g:'OUTREACH',n:'10 DMs after 7PM',xp:10,cat:'hunt'},{id:'hq8',g:'OUTREACH',n:'Follow up every warm lead 48hrs',xp:15,cat:'hunt'},{id:'hq9',g:'GROWTH',n:'Caption/content strategy 20 min',xp:12,cat:'hunt'},{id:'hq10',g:'GROWTH',n:'Study 1 successful creator',xp:10,cat:'hunt'},{id:'hq11',g:'GROWTH',n:'Log all income in VAULT',xp:8,cat:'hunt'},{id:'hq12',g:'GROWTH',n:'Update CRM lead status',xp:8,cat:'hunt'},{id:'hq13',g:'OPERATOR',n:'Phone away during deep work — Law III',xp:15,cat:'hunt'},{id:'hq14',g:'OPERATOR',n:'Plan tomorrow top 3 tonight',xp:10,cat:'hunt'},{id:'hq15',g:'OPERATOR',n:'Reply to business DMs within 2 hours',xp:12,cat:'hunt'},{id:'hq16',g:'OPERATOR',n:'No excuses — if scheduled it happened',xp:15,cat:'hunt'}];
+var BODY_Q=[{id:'bq1',g:'TRAINING',n:'Physical training any form',xp:20,cat:'body'},{id:'bq2',g:'TRAINING',n:'Stretch 10 min',xp:10,cat:'body'},{id:'bq3',g:'TRAINING',n:'Walk outside 20 min',xp:10,cat:'body'},{id:'bq4',g:'TRAINING',n:'Zero junk food',xp:15,cat:'body'},{id:'bq5',g:'FUEL',n:'3 real meals',xp:10,cat:'body'},{id:'bq6',g:'FUEL',n:'8+ glasses water',xp:10,cat:'body'},{id:'bq7',g:'FUEL',n:'In bed by midnight',xp:10,cat:'body'},{id:'bq8',g:'FUEL',n:'No alcohol',xp:10,cat:'body'},{id:'bq9',g:'RITUAL',n:'Water before phone — Law VIII',xp:10,cat:'body'},{id:'bq10',g:'RITUAL',n:'Shower',xp:5,cat:'body'},{id:'bq11',g:'RITUAL',n:'Groomed — look like who you\'re becoming',xp:8,cat:'body'},{id:'bq12',g:'RITUAL',n:'Intentional outfit',xp:5,cat:'body'}];
+var MIND_Q=[{id:'mq1',g:'CLARITY',n:'5 min morning intention no phone first',xp:12,cat:'mind'},{id:'mq2',g:'CLARITY',n:'Zero doom-scrolling before noon',xp:15,cat:'mind'},{id:'mq3',g:'CLARITY',n:'1 hour deep focus timer running',xp:15,cat:'mind'},{id:'mq4',g:'CLARITY',n:'Journal entry completed',xp:10,cat:'mind'},{id:'mq5',g:'KNOWLEDGE',n:'Read or listen 20 min',xp:12,cat:'mind'},{id:'mq6',g:'KNOWLEDGE',n:'Learned 1 business or money thing',xp:12,cat:'mind'},{id:'mq7',g:'KNOWLEDGE',n:'Studied 1 high performer',xp:10,cat:'mind'},{id:'mq8',g:'PROTECTION',n:'Zero victim mindset',xp:15,cat:'mind'},{id:'mq9',g:'PROTECTION',n:'Responded to stress with control — Law IV',xp:15,cat:'mind'},{id:'mq10',g:'PROTECTION',n:'Protected my energy removed what drains me',xp:12,cat:'mind'},{id:'mq11',g:'EVENING',n:'Named 3 genuine gratitudes',xp:8,cat:'mind'},{id:'mq12',g:'EVENING',n:'Reviewed what I actually accomplished',xp:10,cat:'mind'},{id:'mq13',g:'EVENING',n:'Phone down 30 min before sleep',xp:8,cat:'mind'}];
+var LEGACY_Q=[{id:'lq1',g:'FATHERHOOD',n:'Present with Amour 15+ min phone away',xp:20,cat:'legacy'},{id:'lq2',g:'FATHERHOOD',n:'Present with Sire 15+ min',xp:20,cat:'legacy'},{id:'lq3',g:'FATHERHOOD',n:'Read or told a story to the boys',xp:12,cat:'legacy'},{id:'lq4',g:'FATHERHOOD',n:'Spoke with intention and positivity',xp:15,cat:'legacy'},{id:'lq5',g:'FATHERHOOD',n:'Zero raised voice around my children',xp:15,cat:'legacy'},{id:'lq6',g:'HOME',n:'Boys bathed and clean',xp:10,cat:'legacy'},{id:'lq7',g:'HOME',n:'Boys fed proper meals',xp:10,cat:'legacy'},{id:'lq8',g:'HOME',n:'Living space organized',xp:8,cat:'legacy'},{id:'lq9',g:'HOME',n:'Boys bedtime routine completed',xp:12,cat:'legacy'},{id:'lq10',g:'GENERATIONAL',n:'Added to Ivy Green fund any amount',xp:20,cat:'legacy'},{id:'lq11',g:'GENERATIONAL',n:'Made a decision Amour and Sire will be proud of',xp:15,cat:'legacy'},{id:'lq12',g:'GENERATIONAL',n:'One concrete action toward freedom',xp:15,cat:'legacy'},{id:'lq13',g:'LEGAL',n:'NJ Legal Services — custody filing for Amour and Sire',xp:60,cat:'legacy',crit:true}];
+var BOND_Q=[{id:'bq1b',g:'CONNECTION',n:'Morning check-in with Hailey 2 min present',xp:10,cat:'bond'},{id:'bq2b',g:'CONNECTION',n:'One unprompted genuine moment',xp:12,cat:'bond'},{id:'bq3b',g:'CONNECTION',n:'No grievances in front of the boys',xp:15,cat:'bond'},{id:'bq4b',g:'CONNECTION',n:'Evening check-in — one win one need',xp:10,cat:'bond'},{id:'bq5b',g:'CONNECTION',n:'No unresolved tension at bedtime',xp:12,cat:'bond'},{id:'bq6b',g:'PARTNERSHIP',n:'If escalating — paused before reacting',xp:15,cat:'bond'},{id:'bq7b',g:'PARTNERSHIP',n:'1 hour phone-free together',xp:12,cat:'bond'},{id:'bq8b',g:'PARTNERSHIP',n:'Zero arguments in front of the boys',xp:15,cat:'bond'},{id:'bq9b',g:'BUILDING',n:'Talked about the future calm and aligned',xp:15,cat:'bond'},{id:'bq10b',g:'BUILDING',n:'Acknowledged something she did right',xp:10,cat:'bond'}];
+var VAULT_Q=[{id:'vq1',g:'FINANCIAL',n:'Tracked every dollar in and out',xp:15,cat:'hunt'},{id:'vq2',g:'FINANCIAL',n:'Added to Ivy Green fund',xp:15,cat:'legacy'},{id:'vq3',g:'FINANCIAL',n:'Zero unnecessary spending',xp:10,cat:'hunt'},{id:'vq4',g:'FINANCIAL',n:'Reviewed financial position 5 min',xp:10,cat:'hunt'}];
+var CODE_Q=[{id:'cq1',g:'DAILY CODE',n:'Zero excuses today — Law I',xp:10,cat:'mind'},{id:'cq2',g:'DAILY CODE',n:'Showed up for Amour and Sire — Law II',xp:10,cat:'legacy'},{id:'cq3',g:'DAILY CODE',n:'Controlled emotions under pressure — Law IV',xp:10,cat:'mind'},{id:'cq4',g:'DAILY CODE',n:'Acted like the man I am becoming',xp:10,cat:'mind'},{id:'cq5',g:'DAILY CODE',n:'Protected my peace — Law VI',xp:10,cat:'mind'},{id:'cq6',g:'DAILY CODE',n:'Built something today — Law X',xp:10,cat:'hunt'}];
+var FM=[{id:'fm1',l:'Move into Ivy Green Hackensack NJ'},{id:'fm2',l:'File Veldt LLC — njportal.com — $125'},{id:'fm3',l:'Open Veldt business bank account'},{id:'fm4',l:'NJ Legal Services custody filing completed'},{id:'fm5',l:'Third creator signed'},{id:'fm6',l:'First $10K month'},{id:'fm7',l:'Clear personal debt'},{id:'fm8',l:'First international trip with Amour and Sire'},{id:'fm9',l:'Dad retirement fund started'},{id:'fm10',l:'$100K saved or invested'}];
+var RM=[{l:'First $1K month',t:1000},{l:'Ivy Green deposit $4K saved',t:4000},{l:'First $5K month',t:5000},{l:'First $10K month',t:10000},{l:'First $15K — Freedom begins',t:15000},{l:'First $20K month',t:20000},{l:'Retire Dad $100K',t:100000},{l:'$200K+ year — The Vision',t:200000}];
+var PROMPTS_DEF=[
+{label:'MSG 1 — Challenger Opener (90% response)',text:'okay so you\'re just gonna follow and not say anything... thats bold 😏'},
+{label:'MSG 2 — Make Them Feel Seen',text:'lmao I like the boldness tho… most guys just lurk like scared little boys\nyou seem like you actually know what you want… so tell me daddy, what are you really here for?'},
+{label:'MSG 3 — Exclusivity + FOMO',text:'I don\'t send this to everybody… but something about your energy made me want to be direct with you\nI got some nasty shit I only show to certain guys… you might be one of them 😈'},
+{label:'MSG 4 — The Offer (India)',text:'$75 gets you the full bundle right now (photos + video)\nCash App: $[your tag]\nApple Pay: [your number]\n\nJust send it with "bundle" and I\'ll send everything immediately 💕'},
+{label:'UPSELL — 20min after payment',text:'did you like it daddy? 😏'},
+{label:'UPSELL — When they say yes',text:'I knew you would… I actually have something even nastier I don\'t send to everyone\n$150 gets you the full Vault (lifetime access + everything I make this month)'},
+{label:'UPSELL — If they hesitate on Vault',text:'or $300 for 1 hour with me if you want the real thing… your choice'},
+{label:'Soft Opener (Jada)',text:'heyyy glad you followed 😊 what brought you here?'},
+{label:'Price objection',text:'i really don\'t do discounts babe 😐 full price or the door'},
+{label:'Reactivation (30+ days)',text:'oh so you just disappeared on me 😐 rude lol. dropped something new — you want in or nah'},
+{label:'They ask what they get',text:'that\'s not really how this works 😐 i decide who gets access. tell me why i should let you in.'},
+{label:'They ghost after price',text:'last call 😐 offer closes tonight. in or nah?'}
+];
+var ALL_Q=HUNT_Q.concat(BODY_Q,MIND_Q,LEGACY_Q,BOND_Q,VAULT_Q,CODE_Q);
+
+var DEF={bonusXP:95,bonusTodayXP:0,completed:{},completedDate:{},streak:2,lastDate:'',dmCount:0,allTimeDMs:0,hijackIndia:0,hijackJada:0,energy:0,mood:0,p1:'',p2:'',p3:'',dailyRating:0,weeklyRatings:{},creators:[{name:'India',handle:'@indianiorxo',rev:2000,status:'signed',notes:'61.7K · The Problem Girl'},{name:'Jada',handle:'Destiny @destinydiorrx',rev:0,status:'signed',notes:'50/50 ops partner · The Vibe Girl'}],incomeTarget:0,transactions:[],ivySaved:0,dadFund:0,netWorthHistory:[],assets:0,liabilities:0,schedule:[],freedomDone:{},boysLetters:[],shadowHistory:[],jMain:'',jGrat:'',jWins:'',jShad:'',insL:'',vis1:'',vis3:'',vis10:'',promptIdx:0,assessRatings:{},workoutEx:{},workoutHistory:{},weekDays:[],bodyStats:{weight:'',height:'',water:'',sleep:''},books:[],wins:[],crm:[],vips:[],prompts:[],postPerf:[],sonMilestones:{amour:[],sire:[]},achievements:{},challengesDone:{},challengeIdx:0,lastChallengeDate:'',season:{num:1,title:'THE FOUNDATION',goal:'$15K/month',startDate:'',days:90},moodHistory:{},energyHistory:{},revenueHistory:{}};
+var S={};var _db={};var _prevLvl=0;var _achQ=[];var _achProc=false;
+
+function ld(){try{var r=localStorage.getItem('sov_ult_v2');if(r){var p=JSON.parse(r);S={};var k=Object.keys(DEF);for(var i=0;i<k.length;i++)S[k[i]]=(p[k[i]]!==undefined)?p[k[i]]:DEF[k[i]];}else{S={};var k=Object.keys(DEF);for(var i=0;i<k.length;i++)S[k[i]]=DEF[k[i]];}}catch(e){S={};var k=Object.keys(DEF);for(var i=0;i<k.length;i++)S[k[i]]=DEF[k[i]];}}
+function sv(){try{localStorage.setItem('sov_ult_v2',JSON.stringify(S));}catch(e){}}
+function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+
+function getTR(s){s=s||S;var r=0;var c=(s.creators||[]);for(var i=0;i<c.length;i++)r+=parseFloat(c[i].rev)||0;var t=0;var tx=(s.transactions||[]);for(var i=0;i<tx.length;i++){if(tx[i].type==='income')t+=tx[i].amt;}return Math.max(r,t);}
+
+function dailyReset(){try{var t=td();if(S.lastDate&&S.lastDate!==t){var done=Object.keys(S.completed||{}).length;if(done>=5){var diff=(new Date(t)-new Date(S.lastDate))/86400000;S.streak=diff<=1?(S.streak||0)+1:1;}else S.streak=0;if(!S.workoutHistory)S.workoutHistory={};S.workoutHistory[S.lastDate]=Object.keys(S.completed||{}).filter(function(id){return id.indexOf('bq')===0;}).length*5;if(!S.energyHistory)S.energyHistory={};S.energyHistory[S.lastDate]=S.energy||0;if(!S.revenueHistory)S.revenueHistory={};var di=0;var tx=S.transactions||[];for(var i=0;i<tx.length;i++){if(tx[i].type==='income'&&tx[i].date===S.lastDate)di+=tx[i].amt;}S.revenueHistory[S.lastDate]=di;S.completed={};S.completedDate={};S.bonusTodayXP=0;S.dmCount=0;S.hijackIndia=0;S.hijackJada=0;S.energy=0;S.mood=0;S.p1='';S.p2='';S.p3='';S.dailyRating=0;S.workoutEx={};}S.lastDate=t;if(!S.season.startDate)S.season.startDate=t;sv();}catch(e){}}
+
+function calcXP(s){s=s||S;var t=s.bonusXP||0;var c=s.completed||{};for(var i=0;i<ALL_Q.length;i++){if(c[ALL_Q[i].id])t+=ALL_Q[i].xp;}var fm=s.freedomDone||{};var fk=Object.keys(fm);for(var i=0;i<fk.length;i++){if(fm[fk[i]])t+=50;}t+=(s.bonusTodayXP||0);t+=(s.dmCount||0);return t;}
+function calcTodayXP(){var t=S.bonusTodayXP||0;var tday=td();var c=S.completed||{};var cd=S.completedDate||{};for(var i=0;i<ALL_Q.length;i++){if(c[ALL_Q[i].id]&&cd[ALL_Q[i].id]===tday)t+=ALL_Q[i].xp;}t+=S.dmCount||0;return t;}
+function calcLvl(xp){return Math.floor(xp/200)+1;}
+function getRank(lvl){for(var i=0;i<RANKS.length;i++){if(lvl>=RANKS[i].min&&lvl<=RANKS[i].max)return RANKS[i];}return RANKS[RANKS.length-1];}
+function calcStats(){var s=[0,0,0,0];var c=S.completed||{};for(var i=0;i<ALL_Q.length;i++){var q=ALL_Q[i];if(!c[q.id])continue;if(q.cat==='body'||q.cat==='legacy')s[0]+=q.xp;if(q.cat==='mind')s[1]+=q.xp;if(q.cat==='body')s[2]+=q.xp;if(q.cat==='hunt'||q.cat==='bond')s[3]+=q.xp;}return s.map(function(v){return Math.min(99,Math.floor(v/3));});}
+function calcMom(){var done=Object.keys(S.completed||{}).length;var total=ALL_Q.length;return Math.min(100,Math.round((total>0?(done/total)*60:0)+Math.min(20,(S.streak||0)*4)+Math.min(10,((S.dmCount||0)/50)*10)+((S.energy||0)>=7?10:0)));}
+function catScore(cat){var t=0;var c=S.completed||{};for(var i=0;i<ALL_Q.length;i++){if(ALL_Q[i].cat===cat&&c[ALL_Q[i].id])t+=ALL_Q[i].xp;}return t;}
+function getQXP(q){var x=q.xp;if(new Date().getDay()===0&&q.cat==='hunt')x*=2;if((S.streak||0)>=5)x+=10;return x;}
+
+function renderHC(){try{var xp=calcXP();var lvl=calcLvl(xp);var rank=getRank(lvl);var mod=xp-(lvl-1)*200;var pct=Math.min(100,Math.round(mod/200*100));var st=calcStats();var tdXP=calcTodayXP();var mom=calcMom();var done=Object.keys(S.completed||{}).length;
+el('hcl',lvl);var rb=document.getElementById('rnkb');if(rb){rb.textContent=rank.l;rb.className='rb '+rank.c;}el2('xpf','width',pct+'%');el('xpt',mod+'/200');['sStr','sInt','sEnd','sCha'].forEach(function(id,i){el(id,st[i]);});el('scH',catScore('hunt'));el('scB',catScore('body'));el('scM',catScore('mind'));
+var mc=mom<40?'cm0':mom<70?'cm1':'cm2';var mL=mom<20?'COLD':mom<40?'WARMING':mom<70?'BUILDING':mom<85?'HIGH POWER':'SOVEREIGN PACE';
+var cr=document.getElementById('chips');if(cr){var chips=[{c:'cs',t:'🔥 '+(S.streak||0)+' DAY'},{c:'cx',t:'⚡ '+tdXP+' XP'},{c:'cd',t:'✓ '+done+' DONE'},{c:mc,t:mom+'% '+mL}];cr.innerHTML='';for(var i=0;i<chips.length;i++){var d=document.createElement('div');d.className='chip '+chips[i].c;d.textContent=chips[i].t;cr.appendChild(d);}}
+if(_prevLvl>0&&lvl>_prevLvl)showLvl(lvl,rank);_prevLvl=lvl;renderMom(mom,mL);checkAchs();}catch(e){}}
+function el(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+function el2(id,prop,v){var e=document.getElementById(id);if(e)e.style[prop]=v;}
+
+// AUDIO
+var _ac=null;
+function gac(){if(!_ac){try{_ac=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return _ac;}
+function tone(f,t,d,v,dl){dl=dl||0;v=v||.1;try{var c=gac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type=t||'sine';g.gain.setValueAtTime(0,c.currentTime+dl);g.gain.linearRampToValueAtTime(v,c.currentTime+dl+.01);g.gain.linearRampToValueAtTime(0,c.currentTime+dl+d);o.start(c.currentTime+dl);o.stop(c.currentTime+dl+d+.05);}catch(e){}}
+function sndQ(){tone(440,'sine',.08);tone(660,'sine',.08,.09,.1);tone(880,'sine',.12,.08,.2);}
+function sndU(){tone(440,'sine',.08);tone(220,'sine',.1,.07,.1);}
+function sndL(){[330,440,550,660,770,880,1100].forEach(function(f,i){tone(f,'sine',.15,.1,i*.1);});}
+function sndA(){tone(660,'sine',.15,.12);tone(880,'sine',.2,.12,.2);tone(1100,'sine',.2,.1,.4);tone(1320,'sine',.25,.1,.6);}
+function sndDM(){tone(528,'sine',.06,.08);tone(659,'sine',.06,.07,.08);}
+function sndBoot(){tone(110,'triangle',.3,.04);tone(220,'sine',.2,.05,.2);tone(440,'sine',.15,.06,.5);tone(880,'sine',.1,.04,.8);}
+
+function flash(){var f=document.getElementById('sf');if(f){f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');}}
+var _tt;
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('show');},1800);}
+function xpPop(xp,el){try{var rect=el?el.getBoundingClientRect():{top:window.innerHeight/2,left:window.innerWidth/2};var d=document.createElement('div');d.className='xpp';d.textContent='+'+xp+' XP';d.style.top=(rect.top-10)+'px';d.style.left=(rect.left+10)+'px';document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},1200);}catch(e){}}
+
+function showLvl(lvl,rank){try{el('lvn',lvl);el('lvrank',rank.l);el('lvmsg','King Tate — Level '+lvl+'. The shadow grows stronger.');document.getElementById('lvm').classList.add('show');sndL();}catch(e){}}
+function closeLvl(){try{document.getElementById('lvm').classList.remove('show');}catch(e){}}
+
+function checkAchs(){try{for(var i=0;i<ACHS.length;i++){var a=ACHS[i];if(!(S.achievements||{})[a.id]){try{if(a.chk(S))unlockAch(a);}catch(e){}}}renderAchBdg();}catch(e){}}
+function unlockAch(a){if(!S.achievements)S.achievements={};if(S.achievements[a.id])return;S.achievements[a.id]=true;S.bonusXP=(S.bonusXP||0)+100;sv();_achQ.push(a);procAch();}
+function procAch(){if(_achProc||!_achQ.length)return;_achProc=true;var a=_achQ.shift();try{el('ami',a.icon);el('amt',a.name);el('amd',a.desc+' (+100 XP)');document.getElementById('achm').classList.add('show');sndA();flash();}catch(e){_achProc=false;procAch();}}
+function closeAch(){try{document.getElementById('achm').classList.remove('show');}catch(e){}setTimeout(function(){_achProc=false;procAch();},300);}
+
+function renderAchBdg(){var w=document.getElementById('achBdg');if(!w)return;w.innerHTML='';var ac=S.achievements||{};for(var i=0;i<ACHS.length;i++){var a=ACHS[i];var d=document.createElement('div');d.className='ach'+(ac[a.id]?'':' lk');d.innerHTML='<div class="achi">'+a.icon+'</div><div class="achn">'+a.name+'</div>';w.appendChild(d);}}
+
+function doChallenge(){try{var dk=td();if((S.challengesDone||{})[dk])return;if(!S.challengesDone)S.challengesDone={};S.challengesDone[dk]=true;var ch=CHS[S.challengeIdx||0];S.bonusXP=(S.bonusXP||0)+ch.x;S.bonusTodayXP=(S.bonusTodayXP||0)+ch.x;sv();renderHC();showToast(ch.r+' CHALLENGE COMPLETE!');sndL();flash();var btn=document.getElementById('chBtn');if(btn){btn.textContent='COMPLETED ✓';btn.disabled=true;btn.style.opacity='.5';}}catch(e){}}
+function loadChallenge(){try{var dk=td();var idx=new Date().getDate()%CHS.length;if(!S.lastChallengeDate||S.lastChallengeDate!==dk){S.challengeIdx=idx;S.lastChallengeDate=dk;sv();}var ch=CHS[S.challengeIdx||0];el('chTxt',ch.t);el('chRew',ch.r);var done=(S.challengesDone||{})[dk];var btn=document.getElementById('chBtn');if(done&&btn){btn.textContent='COMPLETED ✓';btn.disabled=true;btn.style.opacity='.5';}}catch(e){}}
+
+function getSeasDay(){try{if(!S.season.startDate)return 1;var diff=Math.floor((new Date(td())-new Date(S.season.startDate))/86400000)+1;return Math.min(diff,S.season.days||90);}catch(e){return 1;}}
+function renderSeason(){try{var day=getSeasDay();var total=S.season.days||90;var rev=getTR();var revPct=Math.min(100,Math.round(rev/15000*100));['scn','achSN'].forEach(function(id){el(id,'SEASON '+(S.season.num||1));});['sct','achST'].forEach(function(id){el(id,S.season.title||'THE FOUNDATION');});['sdays','achSD'].forEach(function(id){el(id,'Day '+day+' of '+total);});['spct','achSP'].forEach(function(id){el(id,revPct+'%');});['sbar','achSB'].forEach(function(id){el2(id,'width',revPct+'%');});el('slab','SEASON '+(S.season.num||1)+' · DAY '+day+' OF '+total);}catch(e){}}
+function newSeason(){S.season.num=(S.season.num||1)+1;S.season.startDate=td();S.season.title='SEASON '+(S.season.num)+' BEGINS';sv();renderSeason();showToast('NEW SEASON STARTED');}
+
+function renderAlert(){try{var c=S.completed||{};var h=new Date().getHours();var mom=calcMom();var cls,lbl,txt;if(!c['lq13']){cls='ac';lbl='CRITICAL';txt='Custody filing for Amour and Sire not completed. NJ Legal Services. Non-negotiable.';}else if((S.dmCount||0)<20&&h>=14){cls='aw';lbl='WARNING';txt='DMs under 20 by 2PM. Pipeline slows when outreach stops.';}else if(h>=21&&Object.keys(c).length<5){cls='aw';lbl='⚠ STREAK AT RISK';txt='Less than 5 quests done. Complete 5+ before midnight to protect your streak.';}else if(mom>=70){cls='ag';lbl='SOVEREIGN PACE';txt='Momentum at '+mom+'%. '+Object.keys(c).length+' quests done. DMs: '+(S.dmCount||0)+'. Keep the pace.';}else{cls='ai';lbl='SYSTEM';txt='Momentum: '+mom+'% · Quests: '+Object.keys(c).length+' · DMs: '+(S.dmCount||0)+'. The gate is open.';}var box=document.getElementById('abox');if(box)box.className='alert '+cls;el('albl',lbl);el('atxt',txt);}catch(e){}}
+function renderMom(mom,mL){try{var color=mom<40?'var(--r)':mom<70?'var(--g2)':'var(--gr)';var mn=document.getElementById('momN');if(mn){mn.textContent=mom;mn.style.color=color;mn.style.textShadow='0 0 30px '+color;}var ml=document.getElementById('momL');if(ml){ml.textContent=mL;ml.style.color=color;}var mb=document.getElementById('momB');if(mb){mb.style.width=mom+'%';mb.style.background=color;}}catch(e){}}
+
+// TABS
+var _curTab='brief';
+function showTab(id){document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on');});document.querySelectorAll('.tb,.bnb').forEach(function(b){b.classList.remove('on');});var s=document.getElementById('sec-'+id);if(s)s.classList.add('on');document.querySelectorAll('[data-tab="'+id+'"]').forEach(function(b){b.classList.add('on');});_curTab=id;document.getElementById('scrl').scrollTop=0;}
+function buildNav(){var tb=document.getElementById('tbar');var bn=document.getElementById('bnav');if(!tb||!bn)return;tb.innerHTML='';bn.innerHTML='';for(var i=0;i<TABS.length;i++){var t=TABS[i];var act=t.id===_curTab?' on':'';var b1=document.createElement('button');b1.className='tb'+act;b1.setAttribute('data-tab',t.id);b1.textContent=t.l;b1.onclick=(function(tid){return function(){showTab(tid);};})(t.id);tb.appendChild(b1);var b2=document.createElement('button');b2.className='bnb'+act;b2.setAttribute('data-tab',t.id);b2.innerHTML='<span class="bnic">'+t.i+'</span><span class="bnl">'+t.l+'</span>';b2.onclick=(function(tid){return function(){showTab(tid);};})(t.id);bn.appendChild(b2);}}
+
+function buildGroups(quests,wrapId){var wrap=document.getElementById(wrapId);if(!wrap)return;wrap.innerHTML='';var groups={};var order=[];for(var i=0;i<quests.length;i++){var q=quests[i];var g=q.g||'GENERAL';if(!groups[g]){groups[g]=[];order.push(g);}groups[g].push(q);}var isSun=new Date().getDay()===0;var hasSt=(S.streak||0)>=5;for(var gi=0;gi<order.length;gi++){var gn=order[gi];var gq=groups[gn];var txp=0;for(var qi=0;qi<gq.length;qi++)txp+=getQXP(gq[qi]);var dc=0;for(var qi=0;qi<gq.length;qi++){if((S.completed||{})[gq[qi].id])dc++;}var pct=gq.length>0?Math.round(dc/gq.length*100):0;var div=document.createElement('div');div.className='qg';div.id='qgg'+gi+wrapId;var hdr=document.createElement('div');hdr.className='qgh';hdr.innerHTML='<div class="qgt">'+gn+'</div><div class="qgm"><span class="qgc">'+dc+'/'+gq.length+'</span><span class="qgx">+'+txp+'XP'+(isSun?' 2×':'')+'</span></div>';var pg=document.createElement('div');pg.className='qgp';var pf=document.createElement('div');pf.className='qgf';pf.style.width=pct+'%';pf.id='qgf'+gi+wrapId;pg.appendChild(pf);div.appendChild(hdr);div.appendChild(pg);var iw=document.createElement('div');iw.id='qgi'+gi+wrapId;for(var qi=0;qi<gq.length;qi++){var quest=gq[qi];var isDone=!!(S.completed||{})[quest.id];var qxp=getQXP(quest);var item=document.createElement('div');item.className='qi'+(isDone?' done':'');item.id='qi'+quest.id;item.innerHTML='<div class="qck'+(isDone?' on':'')+'" id="qck'+quest.id+'">'+(isDone?'✓':'')+'</div><div><div class="qn">'+quest.n+'</div><div class="qx">+'+qxp+' XP</div>'+(quest.crit?'<div class="qcr">◈ CRITICAL</div>':'')+'</div>';item.onclick=(function(qst,grpI,wrpId){return function(e){toggleQ(qst,grpI,wrpId,e.currentTarget);};})(quest,gi,wrapId);iw.appendChild(item);}div.appendChild(iw);wrap.appendChild(div);}}
+function toggleQ(q,gi,wid,el){if(_db[q.id])return;_db[q.id]=true;setTimeout(function(){delete _db[q.id];},400);var c=S.completed||{};var cd=S.completedDate||{};var qxp=getQXP(q);if(c[q.id]){delete c[q.id];delete cd[q.id];S.bonusXP=Math.max(0,(S.bonusXP||0)-qxp);S.bonusTodayXP=Math.max(0,(S.bonusTodayXP||0)-qxp);sndU();}else{c[q.id]=true;cd[q.id]=td();S.bonusXP=(S.bonusXP||0)+qxp;S.bonusTodayXP=(S.bonusTodayXP||0)+qxp;sndQ();flash();xpPop(qxp,el);showToast('+'+qxp+' XP GAINED');}S.completed=c;S.completedDate=cd;sv();var item=document.getElementById('qi'+q.id);var ck=document.getElementById('qck'+q.id);if(item&&ck){if(c[q.id]){item.classList.add('done');ck.classList.add('on');ck.textContent='✓';}else{item.classList.remove('done');ck.classList.remove('on');ck.textContent='';}}var pf=document.getElementById('qgf'+gi+wid);var iw=document.getElementById('qgi'+gi+wid);if(pf&&iw){var all=iw.querySelectorAll('.qi').length;var done=iw.querySelectorAll('.qi.done').length;pf.style.width=(all>0?Math.round(done/all*100):0)+'%';}renderHC();sv();}
+
+// BRIEFING
+function buildEnergy(){var g=document.getElementById('engG');if(!g)return;g.innerHTML='';for(var i=1;i<=10;i++){var b=document.createElement('div');b.className='mb'+((S.energy||0)===i?' on':'');b.textContent=i;b.onclick=(function(v){return function(){S.energy=v;sv();buildEnergy();if(!S.energyHistory)S.energyHistory={};S.energyHistory[td()]=v;showToast('ENERGY: '+v+'/10');};})(i);g.appendChild(b);}}
+function buildMood(){var g=document.getElementById('moodG');if(!g)return;g.innerHTML='';var m=['😤','😐','🙂','💪','🔥'];for(var i=0;i<m.length;i++){var b=document.createElement('div');b.className='mb'+((S.mood||0)===i+1?' on':'');b.textContent=m[i];b.onclick=(function(v){return function(){S.mood=v;sv();buildMood();};})(i+1);g.appendChild(b);}}
+function lockDay(){S.bonusXP=(S.bonusXP||0)+25;S.bonusTodayXP=(S.bonusTodayXP||0)+25;var p1=document.getElementById('p1');var p2=document.getElementById('p2');var p3=document.getElementById('p3');if(p1)S.p1=p1.value;if(p2)S.p2=p2.value;if(p3)S.p3=p3.value;sv();renderHC();showToast('+25 XP — DAY LOCKED IN');sndQ();}
+function buildWeekTrack(){var w=document.getElementById('wtrk');if(!w)return;w.innerHTML='';var days=['MON','TUE','WED','THU','FRI','SAT','SUN'];var ti=new Date().getDay()===0?6:new Date().getDay()-1;for(var i=0;i<7;i++){var d=document.createElement('div');d.className='wd'+((S.weekDays||[]).indexOf(i)>-1?' done':'')+(i===ti?' today':'');d.innerHTML='<div class="wdl">'+days[i]+'</div><div class="wdd"></div>';d.onclick=(function(idx){return function(){if(!S.weekDays)S.weekDays=[];var p=S.weekDays.indexOf(idx);if(p>-1)S.weekDays.splice(p,1);else S.weekDays.push(idx);sv();buildWeekTrack();};})(i);w.appendChild(d);}}
+function quickLog(){var amt=parseFloat((document.getElementById('qAmt')||{}).value)||0;var desc=(document.getElementById('qDesc')||{}).value||'Income';if(!amt){showToast('ENTER AMOUNT');return;}if(!S.transactions)S.transactions=[];S.transactions.push({desc:desc,amt:amt,type:'income',cat:'DM sale',date:td()});var qa=document.getElementById('qAmt');var qd=document.getElementById('qDesc');if(qa)qa.value='';if(qd)qd.value='';sv();renderGap();renderTxL();renderVault();renderRevMs();renderRevChart();showToast('$'+amt+' LOGGED');sndQ();flash();checkAchs();}
+function renderGap(){var rev=getTR();el('gaR','$'+rev.toLocaleString());el('gaG','$'+Math.max(0,15000-rev).toLocaleString());el('gaI','$'+(S.ivySaved||0).toLocaleString());el('gaC',(S.creators||[]).filter(function(x){return x.status==='signed';}).length);}
+
+// HUNT
+var _hc='india';
+function setHC(c,btn){_hc=c;var tabs=document.querySelectorAll('#htabs div');tabs.forEach(function(t){t.style.background='var(--v)';t.style.borderColor='var(--b2)';t.style.color='var(--d)';});if(btn){btn.style.background='rgba(26,136,204,.12)';btn.style.borderColor='var(--c)';btn.style.color='var(--c)';}renderH();}
+function addH(n){if(_hc==='india')S.hijackIndia=(S.hijackIndia||0)+n;else S.hijackJada=(S.hijackJada||0)+n;sv();renderH();sndDM();}
+function resetH(){if(_hc==='india')S.hijackIndia=0;else S.hijackJada=0;sv();renderH();}
+function renderH(){var v=_hc==='india'?(S.hijackIndia||0):(S.hijackJada||0);var pct=Math.min(100,Math.round(v/10*100));el('hnum',v);el('hpct',pct+'% of 10/day');el2('hbar','width',pct+'%');}
+function addDM(n){var h=new Date().getHours();var bonus=(h>=20&&h<23)?n*2:n;S.dmCount=(S.dmCount||0)+n;S.allTimeDMs=(S.allTimeDMs||0)+n;S.bonusXP=(S.bonusXP||0)+bonus;S.bonusTodayXP=(S.bonusTodayXP||0)+bonus;sv();renderDM();renderHC();sndDM();if(h>=20&&h<23&&n>0)showToast('⚡ MONEY WINDOW 2× XP');if((S.dmCount||0)===50){showToast('🔥 50 DM MILESTONE');sndL();checkAchs();}}
+function resetDM(){S.dmCount=0;sv();renderDM();}
+function renderDM(){var v=S.dmCount||0;var pct=Math.min(100,Math.round(v/50*100));el('dmnum',v);el('dmpct',pct+'% of 50/day');el2('dmbar','width',pct+'%');}
+function renderRevChart(){var w=document.getElementById('revchart');if(!w)return;var h=S.revenueHistory||{};var now=new Date();var days=[];var vals=[];for(var i=6;i>=0;i--){var d=new Date(now);d.setDate(d.getDate()-i);var k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();days.push(['S','M','T','W','T','F','S'][d.getDay()]);vals.push(h[k]||0);}var mx=Math.max.apply(null,vals)||100;w.innerHTML='';for(var i=0;i<7;i++){var ht=Math.max(4,Math.round((vals[i]/mx)*62));var c=document.createElement('div');c.className='bcc';c.innerHTML='<div class="bcf" style="height:'+ht+'px"></div><div class="bcl">'+days[i]+'</div>';w.appendChild(c);}}
+
+// EMPIRE
+function renderCreators(){var w=document.getElementById('crList');if(!w)return;w.innerHTML='';var cr=S.creators||[];var tot=0;for(var i=0;i<cr.length;i++)tot+=parseFloat(cr[i].rev)||0;el('eRev','$'+tot.toLocaleString());el('eCut','$'+Math.round(tot*.35).toLocaleString());var sc={signed:'var(--gr)',pending:'var(--g2)',warm:'var(--c)'};for(var i=0;i<cr.length;i++){var c=cr[i];var d=document.createElement('div');d.className='cpl';d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="cpln">'+c.name+'</div><div class="cplh">'+c.handle+'</div></div><div style="text-align:right"><div style="font-family:\'Cinzel\',serif;font-size:18px;color:var(--gr)">$'+(parseFloat(c.rev)||0).toLocaleString()+'</div><div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:'+sc[c.status]+'">'+c.status.toUpperCase()+'</div></div></div>'+(c.notes?'<div class="cplno">'+c.notes+'</div>':'')+'<div class="fr" style="margin-top:8px"><input class="inp" type="number" placeholder="Update rev $" id="cr'+i+'" style="margin-bottom:0;font-size:12px"><button class="btn btng bsm" onclick="updCreator('+i+')" style="white-space:nowrap">UPDATE</button><button class="btn btnr bsm" onclick="rmCreator('+i+')" style="white-space:nowrap">✕</button></div>';w.appendChild(d);}}
+function addCreator(){var n=(document.getElementById('ncN')||{}).value;if(!n){showToast('NAME REQUIRED');return;}if(!S.creators)S.creators=[];S.creators.push({name:n,handle:(document.getElementById('ncH')||{}).value||'',rev:parseFloat((document.getElementById('ncR')||{}).value)||0,status:(document.getElementById('ncS')||{}).value||'warm',notes:(document.getElementById('ncNt')||{}).value||''});['ncN','ncH','ncR','ncNt'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});sv();renderCreators();renderGap();checkAchs();showToast('CREATOR ADDED');}
+function updCreator(i){var e=document.getElementById('cr'+i);if(!e||!e.value)return;S.creators[i].rev=parseFloat(e.value)||0;sv();renderCreators();renderGap();checkAchs();showToast('UPDATED');}
+function rmCreator(i){S.creators.splice(i,1);sv();renderCreators();renderGap();}
+function addLead(){var n=(document.getElementById('crmN')||{}).value;if(!n){showToast('NAME REQUIRED');return;}if(!S.crm)S.crm=[];S.crm.push({name:n,platform:(document.getElementById('crmP')||{}).value||'',status:(document.getElementById('crmS')||{}).value||'cold',spent:parseFloat((document.getElementById('crmSp')||{}).value)||0,note:(document.getElementById('crmNt')||{}).value||'',date:new Date().toLocaleDateString()});['crmN','crmP','crmSp','crmNt'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});sv();renderCRM();showToast('LEAD ADDED');}
+function renderCRM(){var w=document.getElementById('crmList');if(!w)return;var leads=S.crm||[];if(!leads.length){w.innerHTML='';return;}var h='';for(var i=0;i<leads.length;i++){var l=leads[i];h+='<div class="lc"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="ln">'+l.name+'</div><div class="lp">'+l.platform+(l.spent>0?' · $'+l.spent:'')+' · '+l.date+'</div></div><button onclick="rmLead('+i+')" style="background:rgba(204,26,42,.08);border:1px solid rgba(204,26,42,.2);border-radius:2px;color:#ff6677;font-size:10px;padding:3px 8px;cursor:pointer">✕</button></div>'+(l.note?'<div style="font-size:11px;color:var(--d);margin-top:5px;line-height:1.4">'+l.note+'</div>':'')+'<div class="lstat ls'+l.status+'">'+l.status.toUpperCase()+'</div></div>';}w.innerHTML=h;}
+function rmLead(i){S.crm.splice(i,1);sv();renderCRM();}
+function addVIP(){var n=(document.getElementById('vipN')||{}).value;if(!n){showToast('NAME REQUIRED');return;}if(!S.vips)S.vips=[];S.vips.push({name:n,platform:(document.getElementById('vipP')||{}).value||'',spent:parseFloat((document.getElementById('vipSp')||{}).value)||0,prefs:(document.getElementById('vipPr')||{}).value||'',note:(document.getElementById('vipNt')||{}).value||'',last:new Date().toLocaleDateString()});['vipN','vipP','vipSp','vipPr','vipNt'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});sv();renderVIPs();showToast('VIP ADDED');}
+function renderVIPs(){var w=document.getElementById('vipList');if(!w)return;var vips=S.vips||[];if(!vips.length){w.innerHTML='';return;}var h='';for(var i=0;i<vips.length;i++){var v=vips[i];h+='<div class="cpl"><div style="display:flex;justify-content:space-between"><div><div class="cpln">'+v.name+'</div><div class="cplh">'+v.platform+'</div></div><button onclick="rmVIP('+i+')" style="background:rgba(204,26,42,.08);border:1px solid rgba(204,26,42,.2);border-radius:2px;color:#ff6677;font-size:10px;padding:3px 8px;cursor:pointer">✕</button></div><div class="cpls">$'+(v.spent||0).toLocaleString()+' total</div>'+(v.prefs?'<div class="cplno">Buys: '+v.prefs+'</div>':'')+(v.note?'<div class="cplno">'+v.note+'</div>':'')+'<div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--g)">Last: '+v.last+'</div></div>';}w.innerHTML=h;}
+function rmVIP(i){S.vips.splice(i,1);sv();renderVIPs();}
+function addPrompt(){var l=(document.getElementById('plL')||{}).value;var t=(document.getElementById('plT')||{}).value;if(!l||!t){showToast('FILL ALL FIELDS');return;}if(!S.prompts)S.prompts=[];S.prompts.push({label:l,text:t});['plL','plT'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});sv();renderPrompts();showToast('PROMPT SAVED');}
+function renderPrompts(){var w=document.getElementById('promptL');if(!w)return;var all=(S.prompts||[]).concat(PROMPTS_DEF);w.innerHTML='';for(var i=0;i<all.length;i++){var p=all[i];var d=document.createElement('div');d.className='pp';var enc=p.text.replace(/'/g,"\\'");d.innerHTML='<div style="flex:1"><div class="ppl">'+p.label+'</div><div class="ppt">'+p.text+'</div></div><button class="cpb" onclick="copyT(\''+enc+'\')">COPY</button>';w.appendChild(d);}}
+function copyT(t){try{navigator.clipboard.writeText(t).then(function(){showToast('COPIED');}).catch(function(){showToast('COPIED');});}catch(e){showToast('COPIED');}}
+function addSched(){var d=(document.getElementById('schD')||{}).value;if(!d){showToast('ADD DESCRIPTION');return;}if(!S.schedule)S.schedule=[];S.schedule.push({day:(document.getElementById('schDay')||{}).value||'Monday',time:(document.getElementById('schT')||{}).value||'',creator:(document.getElementById('schC')||{}).value||'india',plat:(document.getElementById('schPl')||{}).value||'X',desc:d});document.getElementById('schD').value='';sv();renderSched();showToast('SCHEDULED');}
+function renderSched(){var w=document.getElementById('schedL');if(!w)return;var items=S.schedule||[];if(!items.length){w.innerHTML='';return;}var days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];var byDay={};for(var i=0;i<items.length;i++){var it=items[i];if(!byDay[it.day])byDay[it.day]=[];byDay[it.day].push({it:it,idx:i});}var h='';for(var di=0;di<days.length;di++){var day=days[di];if(!byDay[day]||!byDay[day].length)continue;h+='<div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--p2);letter-spacing:2px;margin:10px 0 5px">'+day.toUpperCase()+'</div>';for(var ii=0;ii<byDay[day].length;ii++){var e=byDay[day][ii];h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:rgba(4,2,10,.5);border:1px solid var(--b);border-radius:2px;margin-bottom:3px"><div><div style="font-size:12px;color:var(--w)">'+e.it.desc+'</div><div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--d)">'+(e.it.time?e.it.time+' · ':'')+e.it.plat+' · '+e.it.creator+'</div></div><button onclick="rmSched('+e.idx+')" style="background:rgba(204,26,42,.08);border:1px solid rgba(204,26,42,.2);border-radius:2px;color:#ff6677;font-size:10px;padding:3px 8px;cursor:pointer">✕</button></div>';}}w.innerHTML=h;}
+function rmSched(i){S.schedule.splice(i,1);sv();renderSched();}
+function togStg(hdr){var b=hdr.nextElementSibling;if(b)b.classList.toggle('open');}
+function buildSOP(){var w=document.getElementById('sopC');if(!w)return;w.innerHTML='';for(var i=0;i<SOP.length;i++){var d=document.createElement('div');d.className='sop';d.innerHTML='<div class="sopn">'+(i+1)+'</div><div class="sopt">'+SOP[i]+'</div>';w.appendChild(d);}}
+
+// BODY
+function buildWorkout(){var di=new Date().getDay();var wk=WKS[di%WKS.length];el('wkN',wk.n);el('wkD',['SUN','MON','TUE','WED','THU','FRI','SAT'][di]);var list=document.getElementById('wkL');if(!list)return;list.innerHTML='';for(var i=0;i<wk.e.length;i++){var ex=wk.e[i];var key='ex'+di+'_'+i;var isDone=(S.workoutEx||{})[key];var d=document.createElement('div');d.className='wex';d.innerHTML='<div class="wen">'+(i+1)+'</div><div style="flex:1"><div class="wet">'+ex.n+'</div><div class="wed">'+ex.d+'</div></div><div class="wek'+(isDone?' on':'')+'" id="wek'+i+'">'+(isDone?'✓':'')+'</div>';d.querySelector('.wek').onclick=(function(k,idx){return function(){if(!S.workoutEx)S.workoutEx={};S.workoutEx[k]=!S.workoutEx[k];var c=document.getElementById('wek'+idx);if(S.workoutEx[k]){c.classList.add('on');c.textContent='✓';}else{c.classList.remove('on');c.textContent='';}sv();};})(key,i);list.appendChild(d);}}
+function wkDone(){S.bonusXP=(S.bonusXP||0)+25;S.bonusTodayXP=(S.bonusTodayXP||0)+25;sv();renderHC();showToast('+25 XP — WORKOUT COMPLETE');sndQ();}
+function saveBs(k,v){if(!S.bodyStats)S.bodyStats={};S.bodyStats[k]=v;sv();}
+function renderHeatmap(){var w=document.getElementById('hmMap');if(!w)return;var h=S.workoutHistory||{};var now=new Date();w.innerHTML='';for(var i=29;i>=0;i--){var d=new Date(now);d.setDate(d.getDate()-i);var k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var v=h[k]||0;var lv=v>=30?'l3':v>=15?'l2':v>=5?'l1':'';var c=document.createElement('div');c.className='hmc '+lv+(i===0?' ht':'');w.appendChild(c);}}
+
+// MIND
+function addBook(){var t=(document.getElementById('bkT')||{}).value;if(!t){showToast('ADD TITLE');return;}if(!S.books)S.books=[];S.books.push({title:t,author:(document.getElementById('bkA')||{}).value||'',key:(document.getElementById('bkK')||{}).value||'',pct:0});['bkT','bkA','bkK'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});sv();renderBooks();showToast('BOOK ADDED');}
+function renderBooks(){var w=document.getElementById('bkL');if(!w)return;var b=S.books||[];if(!b.length){w.innerHTML='';return;}var h='';for(var i=0;i<b.length;i++){var bk=b[i];h+='<div style="background:rgba(4,2,10,.5);border:1px solid var(--b);border-radius:2px;padding:10px;margin-bottom:5px"><div style="display:flex;justify-content:space-between"><div><div style="font-size:13px;font-weight:500;color:var(--w)">'+bk.title+'</div>'+(bk.author?'<div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--d)">'+bk.author+'</div>':'')+'</div><div style="font-family:\'Share Tech Mono\',monospace;font-size:10px;color:var(--p2)">'+bk.pct+'%</div></div><div style="height:3px;background:var(--b);border-radius:1px;overflow:hidden;margin:6px 0"><div style="height:100%;background:linear-gradient(90deg,var(--p),var(--g));width:'+bk.pct+'%"></div></div>'+(bk.key?'<div style="font-size:11px;color:var(--d)">'+bk.key+'</div>':'')+'<input type="range" min="0" max="100" value="'+bk.pct+'" style="width:100%;margin-top:5px" oninput="updBook('+i+',this.value)"></div>';}w.innerHTML=h;}
+function updBook(i,v){if(!S.books||!S.books[i])return;S.books[i].pct=parseInt(v);sv();}
+function addWin(){var t=(document.getElementById('winT')||{}).value;if(!t){showToast('ADD WIN TEXT');return;}if(!S.wins)S.wins=[];S.wins.unshift({text:t,date:new Date().toLocaleDateString()});document.getElementById('winT').value='';sv();renderWins();showToast('WIN LOGGED 🏆');sndQ();}
+function renderWins(){var w=document.getElementById('winL');if(!w)return;var wins=(S.wins||[]).slice(0,20);if(!wins.length){w.innerHTML='';return;}var h='';for(var i=0;i<wins.length;i++)h+='<div style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)"><span style="font-size:14px;flex-shrink:0">🏆</span><div><div style="font-size:12px;color:var(--w2)">'+wins[i].text+'</div><div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--d);margin-top:2px">'+wins[i].date+'</div></div></div>';w.innerHTML=h;}
+function renderMoodChart(){var w=document.getElementById('moodChart');if(!w)return;var h=S.energyHistory||{};var now=new Date();w.innerHTML='';for(var i=6;i>=0;i--){var d=new Date(now);d.setDate(d.getDate()-i);var k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var v=h[k]||0;var ht=Math.max(2,Math.round((v/10)*48));var c=document.createElement('div');c.className='bcc';c.innerHTML='<div class="bcf" style="height:'+ht+'px;background:linear-gradient(180deg,var(--p2),var(--p))"></div><div class="bcl">'+['S','M','T','W','T','F','S'][d.getDay()]+'</div>';w.appendChild(c);}}
+
+// LEGACY
+function renderFM(){var w=document.getElementById('fmList');if(!w)return;w.innerHTML='';var fm=S.freedomDone||{};for(var i=0;i<FM.length;i++){var m=FM[i];var done=fm[m.id];var d=document.createElement('div');d.className='mdb'+(done?' done':'');d.innerHTML='<div class="mdc">'+(done?'✓':'')+'</div><div class="mdt">'+m.l+'</div><div class="mdx">+50 XP</div>';d.onclick=(function(mid){return function(){var fm2=S.freedomDone||{};if(fm2[mid]){delete fm2[mid];S.bonusXP=Math.max(0,(S.bonusXP||0)-50);sndU();}else{fm2[mid]=true;S.bonusXP=(S.bonusXP||0)+50;sndQ();flash();showToast('+50 XP MILESTONE');}S.freedomDone=fm2;sv();renderFM();renderHC();checkAchs();};})(m.id);w.appendChild(d);}}
+var _sonTab='amour';
+function setSon(t,btn){_sonTab=t;var tabs=document.querySelectorAll('#sec-legacy [onclick*="setSon"]');tabs.forEach(function(b){b.style.background='var(--v)';b.style.borderColor='var(--b2)';b.style.color='var(--d)';});if(btn){btn.style.background='rgba(212,168,67,.1)';btn.style.borderColor='var(--g)';btn.style.color='var(--g2)';}renderSonMs();}
+function addSonMs(){var e=(document.getElementById('msE')||{}).value||'⭐';var t=(document.getElementById('msT')||{}).value;var n=(document.getElementById('msN')||{}).value||'';if(!t){showToast('ADD MILESTONE TITLE');return;}if(!S.sonMilestones)S.sonMilestones={amour:[],sire:[]};if(!S.sonMilestones[_sonTab])S.sonMilestones[_sonTab]=[];S.sonMilestones[_sonTab].push({emoji:e,title:t,note:n,date:new Date().toLocaleDateString()});['msE','msT','msN'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});sv();renderSonMs();showToast('MILESTONE SAVED ❤');sndQ();}
+function renderSonMs(){var w=document.getElementById('sonL');if(!w)return;var ms=((S.sonMilestones||{})[_sonTab]||[]).slice().reverse();if(!ms.length){w.innerHTML='';return;}var h='';for(var i=0;i<ms.length;i++){var m=ms[i];h+='<div class="sms"><div class="smse">'+m.emoji+'</div><div><div class="smst">'+m.title+'</div><div class="smsd">'+m.date+'</div>'+(m.note?'<div class="smsn">'+m.note+'</div>':'')+'</div></div>';}w.innerHTML=h;}
+function saveLetter(){var e=document.getElementById('ltT');if(!e||!e.value.trim())return;if(!S.boysLetters)S.boysLetters=[];S.boysLetters.unshift({text:e.value.trim(),date:new Date().toLocaleDateString()});e.value='';sv();renderLetterH();checkAchs();showToast('LETTER SAVED ❤');}
+function renderLetterH(){var w=document.getElementById('ltH');if(!w)return;var l=S.boysLetters||[];if(!l.length){w.innerHTML='';return;}var h='<div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--d);letter-spacing:2px;margin-bottom:6px;padding:3px 0;border-bottom:1px solid var(--b)">PREVIOUS LETTERS</div>';for(var i=0;i<Math.min(3,l.length);i++)h+='<div class="lt"><div class="ltd">'+l[i].date+'</div><div class="ltt">'+l[i].text.substring(0,220)+(l[i].text.length>220?'...':'')+'</div></div>';w.innerHTML=h;}
+function addDad(){var e=document.getElementById('dadI');if(!e||!e.value)return;var v=parseFloat(e.value)||0;S.dadFund=(S.dadFund||0)+v;e.value='';sv();renderDadFund();showToast('LEGACY FUND UPDATED');}
+function renderDadFund(){var v=S.dadFund||0;el('dadD','$'+v.toLocaleString());el2('dadB','width',Math.min(100,Math.round(v/100000*100))+'%');}
+
+// VAULT
+function setTarget(v){S.incomeTarget=parseInt(v)||0;renderVault();sv();}
+function renderVault(){var inc=S.incomeTarget||0;el('vTot','$'+inc.toLocaleString());el('s60','$'+Math.round(inc*.6).toLocaleString());el('s30','$'+Math.round(inc*.3).toLocaleString());el('s10','$'+Math.round(inc*.1).toLocaleString());var ti=0;var tx=S.transactions||[];for(var i=0;i<tx.length;i++){if(tx[i].type==='income')ti+=tx[i].amt;}el('taxR','$'+Math.round(ti*.25).toLocaleString());renderSavingsProj();}
+function addTx(){var d=(document.getElementById('txDs')||{}).value;var a=parseFloat((document.getElementById('txAm')||{}).value)||0;var t=(document.getElementById('txTy')||{}).value||'income';var c=(document.getElementById('txCt')||{}).value||'Other';if(!d||!a){showToast('FILL ALL FIELDS');return;}if(!S.transactions)S.transactions=[];S.transactions.push({desc:d,amt:a,type:t,cat:c,date:new Date().toLocaleDateString()});['txDs','txAm'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});sv();renderTxL();renderVault();renderGap();renderRevMs();renderRevChart();if(t==='income')checkAchs();showToast('TRANSACTION LOGGED');}
+function renderTxL(){var w=document.getElementById('txL');if(!w)return;var tx=S.transactions||[];if(!tx.length){w.innerHTML='<div style="text-align:center;padding:12px;font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--gh)">NO TRANSACTIONS YET</div>';return;}var h='';var bal=0;var rec=tx.slice(-20).reverse();for(var i=0;i<rec.length;i++){var t=rec[i];var sign=t.type==='expense'?'-':'+';var cls=t.type==='expense'?'txo':t.type==='savings'?'txs':'txi';h+='<div class="tx"><div><div class="txd">'+t.desc+'</div><div class="txm">'+t.date+(t.cat?' · '+t.cat:'')+(t.type==='income'?' · tax: $'+Math.round(t.amt*.25):'')+'</div></div><div class="'+cls+'">'+sign+'$'+t.amt.toLocaleString()+'</div></div>';}for(var i=0;i<tx.length;i++){var t=tx[i];if(t.type==='expense')bal-=t.amt;else bal+=t.amt;}w.innerHTML=h;var tb=document.getElementById('txBal');if(tb){tb.textContent='$'+bal.toLocaleString();tb.style.color=bal>=0?'var(--gr)':'var(--r)';}}
+function addIvy(){var e=document.getElementById('ivyI');if(!e||!e.value)return;var v=parseFloat(e.value)||0;S.ivySaved=(S.ivySaved||0)+v;e.value='';sv();renderIvy();checkAchs();showToast('IVY GREEN FUND UPDATED');}
+function renderIvy(){var v=S.ivySaved||0;var pct=Math.min(100,Math.round(v/4000*100));el('ivyD','$'+v.toLocaleString());el2('ivyB','width',pct+'%');el('ivyP',pct+'% · Hackensack NJ');}
+function renderRevMs(){var w=document.getElementById('rmL');if(!w)return;var rev=getTR();var h='';for(var i=0;i<RM.length;i++){var m=RM[i];var hit=rev>=m.t;var pct=Math.min(100,Math.round(rev/m.t*100));h+='<div class="rm'+(hit?' hit':'')+'"><div class="rmt"><div class="rml">'+(hit?'✓ ':'')+m.l+'</div><div class="rmv">$'+m.t.toLocaleString()+'</div></div><div class="rmb"><div class="rmf" style="width:'+pct+'%"></div></div></div>';}w.innerHTML=h;}
+function updateNW(){var a=parseFloat((document.getElementById('nwA')||{}).value)||0;var l=parseFloat((document.getElementById('nwL')||{}).value)||0;S.assets=a;S.liabilities=l;if(!S.netWorthHistory)S.netWorthHistory=[];S.netWorthHistory.push({date:new Date().toLocaleDateString(),nw:a-l});sv();var nw=a-l;var e=document.getElementById('nwD');if(e){e.textContent='$'+nw.toLocaleString();e.style.color=nw>=0?'var(--gr)':'var(--r)';}showToast('NET WORTH UPDATED');}
+function renderSavingsProj(){var w=document.getElementById('savPrj');if(!w)return;var monthly=S.incomeTarget||0;var spm=Math.round(monthly*.3);if(!spm){w.innerHTML='<div style="font-size:12px;color:var(--d)">Set your monthly income target to see projections.</div>';return;}var targets=[10000,50000,100000,500000];var h='';for(var i=0;i<targets.length;i++){var months=Math.ceil(targets[i]/spm);var years=(months/12).toFixed(1);h+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04)"><span style="font-size:12px;color:var(--w2)">$'+targets[i].toLocaleString()+'</span><span style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--p2)">'+months+' months ('+years+'y)</span></div>';}w.innerHTML=h;}
+
+// TIMER
+var _ts=25*60;var _tr=false;var _ti=null;
+function updTimer(){var m=Math.floor(_ts/60);var s=_ts%60;el('tdisp',(m<10?'0':'')+m+':'+(s<10?'0':'')+s);}
+function startTimer(){if(_tr){clearInterval(_ti);_tr=false;el('tlbl','PAUSED');return;}_tr=true;el('tlbl','FOCUS ACTIVE');_ti=setInterval(function(){_ts--;updTimer();if(_ts<=0){clearInterval(_ti);_tr=false;el('tlbl','SESSION COMPLETE');S.bonusXP=(S.bonusXP||0)+10;S.bonusTodayXP=(S.bonusTodayXP||0)+10;sv();renderHC();showToast('+10 XP SESSION COMPLETE');sndL();}},1000);}
+function resetTimer(){clearInterval(_ti);_tr=false;_ts=25*60;updTimer();el('tlbl','DEEP WORK SESSION');}
+function setTimer(m){clearInterval(_ti);_tr=false;_ts=m*60;updTimer();}
+
+// CODE
+function buildLaws(){var w=document.getElementById('lawsC');if(!w)return;var h='';for(var i=0;i<LAWS.length;i++){var l=LAWS[i];h+='<div class="law"><div class="lawk">'+l.n+'</div><div><div class="lawt">'+l.t+'</div><div class="lawd">'+l.d+'</div></div></div>';}w.innerHTML=h;var pd=document.getElementById('pdC');if(!pd)return;pd.innerHTML='';for(var i=0;i<PD.length;i++)pd.innerHTML+='<div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;color:var(--w2);display:flex;gap:10px"><span style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--p2)">'+(i+1)+'.</span>'+PD[i]+'</div>';}
+
+// JOURNAL
+function sf(id){var e=document.getElementById(id);if(!e)return;S[id]=e.value;sv();showToast('SAVED');}
+function nextPrm(){S.promptIdx=((S.promptIdx||0)+1)%PRMS.length;sv();el('jPrm',PRMS[S.promptIdx]);}
+function saveShad(){var e=document.getElementById('jShad');if(!e||!e.value.trim())return;if(!S.shadowHistory)S.shadowHistory=[];S.shadowHistory.unshift({text:e.value.trim(),date:new Date().toLocaleDateString()});S.jShad='';e.value='';sv();renderShadH();showToast('SHADOW LOGGED');}
+function renderShadH(){var w=document.getElementById('shadH');if(!w)return;var h=S.shadowHistory||[];if(!h.length){w.innerHTML='';return;}var html='';for(var i=0;i<Math.min(5,h.length);i++)html+='<div style="background:var(--s);border:1px solid var(--b);border-radius:2px;padding:10px;margin-bottom:5px;border-left:2px solid var(--p)"><div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--d);margin-bottom:4px">'+h[i].date+'</div><div style="font-size:12px;color:var(--d);line-height:1.5">'+h[i].text.substring(0,180)+(h[i].text.length>180?'...':'')+'</div></div>';w.innerHTML=html;}
+
+// SOVEREIGN
+function buildDailyRating(){var g=document.getElementById('rateG');if(!g)return;g.innerHTML='';for(var i=1;i<=10;i++){var b=document.createElement('div');b.className='mb'+((S.dailyRating||0)===i?' on':'');b.textContent=i;b.onclick=(function(v){return function(){S.dailyRating=v;sv();buildDailyRating();showToast('RATED: '+v+'/10');};})(i);g.appendChild(b);}}
+function buildAssess(){var w=document.getElementById('assC');if(!w)return;w.innerHTML='<div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--d);letter-spacing:2px;margin-bottom:10px">RATE THIS WEEK 1-10</div>';for(var i=0;i<ASSESS.length;i++){var k='d'+i;var v=(S.assessRatings||{})[k]||5;var r=document.createElement('div');r.className='ar';r.innerHTML='<div class="arl">'+ASSESS[i]+'</div><input type="range" min="1" max="10" value="'+v+'" style="flex:2" oninput="updAss(\''+k+'\',this.value)"><div class="arv" id="ar'+k+'">'+v+'</div>';w.appendChild(r);}var sb=document.createElement('button');sb.className='btn';sb.textContent='SAVE ASSESSMENT';sb.style.marginTop='10px';sb.onclick=function(){sv();showToast('ASSESSMENT SAVED');};w.appendChild(sb);}
+function updAss(k,v){if(!S.assessRatings)S.assessRatings={};S.assessRatings[k]=parseInt(v);el('ar'+k,v);}
+function buildAffs(){var day=new Date().getDay();el('daff',AFFS[day%AFFS.length]);var list=document.getElementById('affL');if(!list)return;list.innerHTML='';for(var i=0;i<AFFS.length;i++){var d=document.createElement('div');d.className='aff';d.innerHTML='<div class="affn">AFFIRMATION '+(i+1)+'</div><div class="afft">'+AFFS[i]+'</div>';list.appendChild(d);}}
+function saveVis(){var fields=['vis1','vis3','vis10'];for(var i=0;i<fields.length;i++){var e=document.getElementById(fields[i]);if(e)S[fields[i]]=e.value;}sv();showToast('VISION ENGRAVED');}
+
+function renderXPBk(){var w=document.getElementById('xpBk');if(!w)return;var tday=td();var c=S.completed||{};var cd=S.completedDate||{};var cats={hunt:0,body:0,mind:0,legacy:0,bond:0};for(var i=0;i<ALL_Q.length;i++){var q=ALL_Q[i];if(c[q.id]&&cd[q.id]===tday)cats[q.cat]=(cats[q.cat]||0)+q.xp;}var total=0;var cks=Object.keys(cats);for(var i=0;i<cks.length;i++)total+=cats[cks[i]];total+=S.dmCount||0;var cols={hunt:'var(--p2)',body:'var(--r)',mind:'var(--g2)',legacy:'var(--gr)',bond:'var(--c)'};var h='<div style="font-family:\'Share Tech Mono\',monospace;font-size:8px;color:var(--d);letter-spacing:2px;margin-bottom:8px">TODAY\'S XP BREAKDOWN</div>';for(var i=0;i<cks.length;i++){if(!cats[cks[i]])continue;h+='<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)"><span style="font-size:12px;color:var(--w2)">'+cks[i].charAt(0).toUpperCase()+cks[i].slice(1)+'</span><span style="font-family:\'Cinzel\',serif;font-size:13px;color:'+cols[cks[i]]+'">'+cats[cks[i]]+' XP</span></div>';}if(S.dmCount>0)h+='<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)"><span style="font-size:12px;color:var(--w2)">DMs ('+S.dmCount+')</span><span style="font-family:\'Cinzel\',serif;font-size:13px;color:var(--p2)">'+S.dmCount+' XP</span></div>';h+='<div style="display:flex;justify-content:space-between;padding:7px 0"><span style="font-family:\'Share Tech Mono\',monospace;font-size:9px;color:var(--d)">TOTAL TODAY</span><span style="font-family:\'Cinzel\',serif;font-size:16px;color:var(--g2)">'+total+' XP</span></div>';w.innerHTML=h;}
+
+// OPENER
+function buildSumParts(){var w=document.getElementById('spar');if(!w)return;var cols=['rgba(123,47,255,.9)','rgba(157,95,255,.7)','rgba(212,168,67,.6)','rgba(204,26,42,.5)'];for(var i=0;i<20;i++){var p=document.createElement('div');p.className='pt';var sz=.5+Math.random()*1.5;var col=cols[Math.floor(Math.random()*cols.length)];p.style.cssText='left:'+Math.random()*100+'%;width:'+sz+'px;height:'+sz+'px;background:'+col+';box-shadow:0 0 '+(sz*3)+'px '+col+';animation-duration:'+(8+Math.random()*12)+'s;animation-delay:'+Math.random()*8+'s;';w.appendChild(p);}}
+function typeTitle(){try{var text='SOVEREIGN';var typed=document.getElementById('styp');if(!typed)return;var i=0;var inv=setInterval(function(){if(i<=text.length){typed.textContent=text.substring(0,i);i++;}else{clearInterval(inv);var cur=document.getElementById('scur');if(cur)cur.style.display='none';}},80);}catch(e){}}
+function buildSysLines(){try{var ld=[{id:'sl1',text:'Loading hunter profile... KING TATE',delay:200},{id:'sl2',text:'Veldt Management — online',delay:500},{id:'sl3',text:'Daily quests generated — '+new Date().toLocaleDateString(),delay:800}];ld.forEach(function(l){setTimeout(function(){var e=document.getElementById(l.id);if(e){e.querySelector('span:last-child').textContent=l.text;e.classList.add('ok');e.querySelector('.si').textContent='✓';}},l.delay);});}catch(e){}}
+function dismissSum(){try{var s=document.getElementById('sum');if(!s)return;s.classList.add('out');setTimeout(function(){try{s.classList.add('gone');}catch(e){}},600);}catch(e){try{document.getElementById('sum').style.display='none';}catch(e2){}}}
+function initParts(){var w=document.getElementById('ptc');if(!w)return;var cols=['rgba(123,47,255,.8)','rgba(157,95,255,.6)','rgba(212,168,67,.5)','rgba(204,26,42,.4)'];for(var i=0;i<25;i++){var p=document.createElement('div');p.className='pt';var sz=.5+Math.random()*2;var col=cols[Math.floor(Math.random()*cols.length)];p.style.cssText='left:'+Math.random()*100+'%;width:'+sz+'px;height:'+sz+'px;background:'+col+';box-shadow:0 0 '+(sz*4)+'px '+col+';animation-duration:'+(12+Math.random()*18)+'s;animation-delay:'+Math.random()*15+'s;';w.appendChild(p);}}
+
+function restoreState(){var fields=['p1','p2','p3','jMain','jGrat','jWins','jShad','insL','vis1','vis3','vis10'];for(var i=0;i<fields.length;i++){var e=document.getElementById(fields[i]);if(e&&S[fields[i]])e.value=S[fields[i]];}var it=document.getElementById('incT');if(it&&S.incomeTarget)it.value=S.incomeTarget;['bsW','bsH','bsWt','bsSl'].forEach(function(id,i){var e=document.getElementById(id);var k=['weight','height','water','sleep'][i];if(e&&(S.bodyStats||{})[k])e.value=S.bodyStats[k];});el('jPrm',PRMS[(S.promptIdx||0)%PRMS.length]);renderDadFund();var nw=(S.assets||0)-(S.liabilities||0);var nwd=document.getElementById('nwD');if(nwd){nwd.textContent='$'+nw.toLocaleString();nwd.style.color=nw>=0?'var(--gr)':'var(--r)';}var n=new Date();var ds=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];var ms=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];el('hdate',ds[n.getDay()]+' · '+ms[n.getMonth()]+' '+n.getDate());var jd=document.getElementById('jDate');if(jd)jd.textContent=ms[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear();var sd=document.getElementById('shDate');if(sd)sd.textContent=ms[n.getMonth()]+' '+n.getDate();var ld=document.getElementById('ltD');if(ld)ld.textContent=ms[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear();}
+
+document.addEventListener('DOMContentLoaded',function(){
+  try{ld();}catch(e){}
+  try{dailyReset();}catch(e){}
+  try{var qEl=document.getElementById('sqt');if(qEl)qEl.textContent=QS[new Date().getDay()%QS.length];}catch(e){}
+  try{buildSumParts();}catch(e){}
+  try{setTimeout(function(){typeTitle();},1200);}catch(e){}
+  try{setTimeout(function(){buildSysLines();},1400);}catch(e){}
+  try{document.getElementById('sum').addEventListener('click',function(){dismissSum();try{if(!window._inited)init();}catch(e){}});}catch(e){}
+  setTimeout(function(){dismissSum();setTimeout(function(){try{init();}catch(e){console.error('init:',e);}},80);},2800);
+  setTimeout(function(){var s=document.getElementById('sum');if(s)s.style.display='none';try{if(!window._inited)init();}catch(e){}},4500);
+});
+
+function init(){
+  window._inited=true;
+  try{initParts();}catch(e){}
+  try{buildNav();}catch(e){}
+  try{_prevLvl=calcLvl(calcXP());renderHC();}catch(e){}
+  try{renderAlert();}catch(e){}
+  try{loadChallenge();}catch(e){}
+  try{buildEnergy();}catch(e){}
+  try{buildMood();}catch(e){}
+  try{buildWeekTrack();}catch(e){}
+  try{renderGap();}catch(e){}
+  try{renderSeason();}catch(e){}
+  try{buildGroups(HUNT_Q,'g-hunt');}catch(e){}
+  try{buildGroups(BODY_Q,'g-body');}catch(e){}
+  try{buildGroups(MIND_Q,'g-mind');}catch(e){}
+  try{buildGroups(LEGACY_Q,'g-legacy');}catch(e){}
+  try{buildGroups(BOND_Q,'g-bond');}catch(e){}
+  try{buildGroups(VAULT_Q,'g-vault');}catch(e){}
+  try{buildGroups(CODE_Q,'g-code');}catch(e){}
+  try{buildLaws();}catch(e){}
+  try{buildSOP();}catch(e){}
+  try{buildWorkout();}catch(e){}
+  try{buildAffs();}catch(e){}
+  try{buildDailyRating();}catch(e){}
+  try{buildAssess();}catch(e){}
+  try{renderCreators();}catch(e){}
+  try{renderSched();}catch(e){}
+  try{renderCRM();}catch(e){}
+  try{renderVIPs();}catch(e){}
+  try{renderPrompts();}catch(e){}
+  try{renderFM();}catch(e){}
+  try{renderTxL();}catch(e){}
+  try{renderVault();}catch(e){}
+  try{renderIvy();}catch(e){}
+  try{renderRevMs();}catch(e){}
+  try{renderDM();}catch(e){}
+  try{renderH();}catch(e){}
+  try{renderLetterH();}catch(e){}
+  try{renderShadH();}catch(e){}
+  try{renderBooks();}catch(e){}
+  try{renderWins();}catch(e){}
+  try{renderHeatmap();}catch(e){}
+  try{renderRevChart();}catch(e){}
+  try{renderMoodChart();}catch(e){}
+  try{renderAchBdg();}catch(e){}
+  try{renderXPBk();}catch(e){}
+  try{restoreState();}catch(e){}
+  try{sndBoot();}catch(e){}
+  setInterval(function(){try{var h=new Date().getHours();if(h>=21&&Object.keys(S.completed||{}).length<5)showToast('⚠ STREAK AT RISK — complete 5+ quests before midnight');}catch(e){}},3600000);
+}
+</script>
+
+</body>
+</html>
